@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="card_radius_lg">20dp</dimen>
+    <dimen name="card_radius_md">16dp</dimen>
+    <dimen name="card_stroke_normal">1dp</dimen>
+    <dimen name="card_stroke_selected">2dp</dimen>
+    <dimen name="icon_box_size">48dp</dimen>
+    <dimen name="splash_logo_box">104dp</dimen>
+</resources>

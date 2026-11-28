@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_primary">#0B1020</color>
+    <color name="surface_card">#121933</color>
+    <color name="surface_elevated">#1A2342</color>
+    <color name="card_stroke">#26335C</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_on_hero">#FFFFFF</color>
+    <color name="text_on_hero_muted">#CBD5E1</color>
+    <color name="nav_bar_bg">#0F162D</color>
+    <color name="nav_active_indicator">#253263</color>
+    <color name="icon_tint_blue_bg">#1E3A8A</color>
+    <color name="icon_tint_purple_bg">#3B1E6D</color>
+</resources>
