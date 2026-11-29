@@ -14,6 +14,7 @@ import com.usbapptransfer.R;
 import com.usbapptransfer.databinding.ActivityMainBinding;
 import com.usbapptransfer.ui.home.HomeFragment;
 import com.usbapptransfer.ui.settings.SettingsFragment;
+import com.usbapptransfer.ui.transfer.TransferFragment;
 import com.usbapptransfer.ui.usb.UsbDiagnosticsFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -59,9 +60,15 @@ public class MainActivity extends AppCompatActivity {
         binding.bottomNavigation.setSelectedItemId(R.id.nav_usb);
     }
 
+    public void navigateToTransferTab() {
+        binding.bottomNavigation.setSelectedItemId(R.id.nav_transfer);
+    }
+
     private void showFragmentForTab(int tabId) {
         Fragment target;
-        if (tabId == R.id.nav_usb) {
+        if (tabId == R.id.nav_transfer) {
+            target = new TransferFragment();
+        } else if (tabId == R.id.nav_usb) {
             target = new UsbDiagnosticsFragment();
         } else if (tabId == R.id.nav_settings) {
             target = new SettingsFragment();

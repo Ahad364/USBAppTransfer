@@ -5,6 +5,7 @@
     <string name="offline_badge_text">100% Wired • Zero Wireless</string>
 
     <string name="nav_home">Dashboard</string>
+    <string name="nav_transfer">Transfer</string>
     <string name="nav_usb">USB Check</string>
     <string name="nav_usb_diagnostics">Diagnostics</string>
     <string name="nav_settings">Settings</string>
@@ -15,6 +16,7 @@
     <string name="btn_toggle_theme">Switch Theme</string>
     <string name="btn_refresh">Refresh Check</string>
     <string name="btn_inspect_usb">Open USB Diagnostics</string>
+    <string name="btn_open_transfer_engine">Open Transfer Engine</string>
 
     <string name="section_select_role">Select Device Role</string>
     <string name="sender_title">Sender Mode</string>
@@ -23,11 +25,11 @@
     <string name="receiver_subtitle">Accept incoming wired transfers &amp; verify SHA-256</string>
 
     <string name="role_none_selected_title">No Active Role Selected</string>
-    <string name="role_none_selected_detail">Tap Sender Mode or Receiver Mode above. Full transfer engine and pickers arrive in Phases 3–5.</string>
-    <string name="role_sender_selected_title">Sender Mode Active (Phase 2 Diagnostics Ready)</string>
-    <string name="role_sender_selected_detail">Device configured as Sender preference. Use USB Diagnostics to inspect peer connection &amp; run feasibility tests.</string>
-    <string name="role_receiver_selected_title">Receiver Mode Active (Phase 2 Diagnostics Ready)</string>
-    <string name="role_receiver_selected_detail">Device configured as Receiver preference. Incoming USB listener &amp; PackageInstaller unlock in Phases 3–5.</string>
+    <string name="role_none_selected_detail">Tap Sender Mode or Receiver Mode above to configure your wired session.</string>
+    <string name="role_sender_selected_title">Sender Mode Active (Transfer Engine Ready)</string>
+    <string name="role_sender_selected_detail">Use Transfer to initiate AOA wired connection and stream verified chunks.</string>
+    <string name="role_receiver_selected_title">Receiver Mode Active (Transfer Engine Ready)</string>
+    <string name="role_receiver_selected_detail">Use Transfer to listen on USB Accessory channel, verify SHA-256, and save files.</string>
 
     <string name="section_hardware_readiness">Live Device Readiness</string>
     <string name="label_device_model">Device</string>
@@ -47,7 +49,7 @@
     <string name="offline_check_failed">Unexpected network permission detected</string>
 
     <string name="section_roadmap">Development Phase Status</string>
-    <string name="roadmap_summary">Phase 2 (USB Connection &amp; Diagnostics) active.\nUpcoming: Phase 3 (USB Transfer Engine), Phase 4 (File Browser), Phase 5 (Installed Apps &amp; Split APKs).</string>
+    <string name="roadmap_summary">Phase 3 (USB Transfer Engine) active.\nUpcoming: Phase 4 (File Browser &amp; History), Phase 5 (Installed Apps &amp; Split APKs).</string>
 
     <string name="usb_screen_title">USB Hardware Capability</string>
     <string name="usb_screen_subtitle">Authentic Android USB Manager &amp; system feature inspection</string>
@@ -57,7 +59,7 @@
     <string name="usb_no_devices_attached">No USB devices or accessories are currently attached to this phone.</string>
     <string name="btn_run_usb_check">Run Hardware Check</string>
     <string name="usb_limitation_title">Important USB-C Hardware Note</string>
-    <string name="usb_limitation_body">Direct Android-to-Android USB-C communication depends on one device acting as USB Host and the peer supporting a compatible USB Peripheral/Accessory interface. Deep endpoint probing and feasibility tests are implemented in Phase 2.</string>
+    <string name="usb_limitation_body">Direct Android-to-Android USB-C communication depends on one device acting as USB Host and the peer supporting a compatible USB Peripheral/Accessory interface.</string>
 
     <string name="diag_title">USB Diagnostics</string>
     <string name="diag_subtitle">Live USB Host/Accessory inspection, endpoints, and communication feasibility</string>
@@ -78,7 +80,23 @@
     <string name="diag_feasibility_idle">Run "Test Feasibility" on a permitted USB device or accessory to probe real communication support.</string>
     <string name="diag_feasibility_running">Running non-destructive USB feasibility probe…</string>
     <string name="diag_section_troubleshooting">Troubleshooting &amp; Hardware Limits</string>
-    <string name="diag_troubleshooting_body">1. Two Android phones connected via USB-C negotiate Host vs Peripheral at the hardware/CC layer. Public Android APIs cannot force hardware USB-C port roles.\n2. Only the USB Host phone sees the peer in UsbManager.getDeviceList().\n3. Both phones must use a proper USB-C data cable (charge-only cables have no D+/D- or SuperSpeed data lines).\n4. Unlock the peer phone and ensure USB data transfer / accessory negotiation is not blocked by OEM security settings.\n5. If symmetric USB-C negotiation keeps picking the wrong Host, use an OTG adapter + USB-A-to-C cable on the intended Host phone.</string>
+    <string name="diag_troubleshooting_body">1. Two Android phones connected via USB-C negotiate Host vs Peripheral at the hardware/CC layer. Public Android APIs cannot force hardware USB-C port roles.\n2. Only the USB Host phone sees the peer in UsbManager.getDeviceList().\n3. Both phones must use a proper USB-C data cable.\n4. Unlock the peer phone and accept USB permission prompts.\n5. Use an OTG adapter + USB-A-to-C cable if symmetric USB-C negotiation picks the wrong Host.</string>
+
+    <string name="transfer_title">Wired Transfer Engine</string>
+    <string name="transfer_subtitle">AOA / USB Bulk session with SHA-256 verification and safe temp-file staging</string>
+    <string name="transfer_section_link">Wired USB Link Status</string>
+    <string name="transfer_btn_scan_link">Check USB Link</string>
+    <string name="transfer_btn_switch_aoa">Switch Peer to AOA Mode</string>
+    <string name="transfer_btn_pick_files">Select Files to Send</string>
+    <string name="transfer_btn_start_send">Start Wired Send</string>
+    <string name="transfer_btn_start_receive">Listen as Receiver</string>
+    <string name="transfer_btn_cancel">Cancel Transfer</string>
+    <string name="transfer_btn_accept_offer">Accept Transfer</string>
+    <string name="transfer_btn_reject_offer">Reject</string>
+    <string name="transfer_no_files_selected">No files selected yet. Tap "Select Files to Send" first.</string>
+    <string name="transfer_incoming_title">Incoming Wired Transfer Request</string>
+    <string name="transfer_progress_idle">Idle — Connect two phones via USB-C data cable and check USB Link.</string>
+    <string name="transfer_saved_dir_label">Received Staging Root</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Theme appearance and offline manifest verification</string>

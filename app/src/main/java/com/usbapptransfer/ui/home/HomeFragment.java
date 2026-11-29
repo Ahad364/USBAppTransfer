@@ -39,6 +39,11 @@ public class HomeFragment extends Fragment {
                 ((MainActivity) getActivity()).navigateToUsbTab();
             }
         });
+        binding.btnOpenTransfer.setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).navigateToTransferTab();
+            }
+        });
 
         binding.cardSenderMode.setOnClickListener(v -> selectRole(ThemePrefs.ROLE_SENDER));
         binding.cardReceiverMode.setOnClickListener(v -> selectRole(ThemePrefs.ROLE_RECEIVER));
@@ -76,18 +81,20 @@ public class HomeFragment extends Fragment {
         if (isSender) {
             binding.tvRoleStatusTitle.setText(R.string.role_sender_selected_title);
             binding.tvRoleStatusDetail.setText(R.string.role_sender_selected_detail);
+            binding.btnOpenTransfer.setVisibility(View.VISIBLE);
         } else if (isReceiver) {
             binding.tvRoleStatusTitle.setText(R.string.role_receiver_selected_title);
             binding.tvRoleStatusDetail.setText(R.string.role_receiver_selected_detail);
+            binding.btnOpenTransfer.setVisibility(View.VISIBLE);
         } else {
             binding.tvRoleStatusTitle.setText(R.string.role_none_selected_title);
             binding.tvRoleStatusDetail.setText(R.string.role_none_selected_detail);
+            binding.btnOpenTransfer.setVisibility(View.GONE);
         }
     }
 
     private void refreshDashboardData() {
         DeviceCapabilitySummary summary = DeviceCapabilitySummary.inspect(requireContext());
-
         binding.tvDeviceModel.setText(summary.getDeviceModelLabel());
         binding.tvAndroidVersion.setText(summary.getAndroidVersionLabel());
         binding.tvUsbHostValue.setText(summary.isUsbHostSupported() ? getString(R.string.status_supported) : getString(R.string.status_not_reported));

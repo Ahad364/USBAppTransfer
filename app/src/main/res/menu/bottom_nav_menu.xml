@@ -5,6 +5,10 @@
         android:icon="@drawable/ic_home"
         android:title="@string/nav_home" />
     <item
+        android:id="@+id/nav_transfer"
+        android:icon="@drawable/ic_swap_horiz"
+        android:title="@string/nav_transfer" />
+    <item
         android:id="@+id/nav_usb"
         android:icon="@drawable/ic_usb"
         android:title="@string/nav_usb_diagnostics" />
