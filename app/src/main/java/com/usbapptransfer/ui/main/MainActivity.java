@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 
 import com.usbapptransfer.R;
 import com.usbapptransfer.databinding.ActivityMainBinding;
+import com.usbapptransfer.ui.files.FileBrowserFragment;
 import com.usbapptransfer.ui.home.HomeFragment;
 import com.usbapptransfer.ui.settings.SettingsFragment;
 import com.usbapptransfer.ui.transfer.TransferFragment;
@@ -47,26 +48,22 @@ public class MainActivity extends AppCompatActivity {
         binding.bottomNavigation.setSelectedItemId(currentTabId);
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
-            if (itemId == currentTabId && getSupportFragmentManager().findFragmentById(R.id.fragment_container) != null) {
-                return true;
-            }
+            if (itemId == currentTabId && getSupportFragmentManager().findFragmentById(R.id.fragment_container) != null) return true;
             currentTabId = itemId;
             showFragmentForTab(itemId);
             return true;
         });
     }
 
-    public void navigateToUsbTab() {
-        binding.bottomNavigation.setSelectedItemId(R.id.nav_usb);
-    }
-
-    public void navigateToTransferTab() {
-        binding.bottomNavigation.setSelectedItemId(R.id.nav_transfer);
-    }
+    public void navigateToUsbTab() { binding.bottomNavigation.setSelectedItemId(R.id.nav_usb); }
+    public void navigateToTransferTab() { binding.bottomNavigation.setSelectedItemId(R.id.nav_transfer); }
+    public void navigateToFilesTab() { binding.bottomNavigation.setSelectedItemId(R.id.nav_files); }
 
     private void showFragmentForTab(int tabId) {
         Fragment target;
-        if (tabId == R.id.nav_transfer) {
+        if (tabId == R.id.nav_files) {
+            target = new FileBrowserFragment();
+        } else if (tabId == R.id.nav_transfer) {
             target = new TransferFragment();
         } else if (tabId == R.id.nav_usb) {
             target = new UsbDiagnosticsFragment();
@@ -76,8 +73,7 @@ public class MainActivity extends AppCompatActivity {
             target = new HomeFragment();
         }
 
-        getSupportFragmentManager()
-                .beginTransaction()
+        getSupportFragmentManager().beginTransaction()
                 .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
                 .replace(R.id.fragment_container, target)
                 .commit();

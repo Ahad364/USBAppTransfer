@@ -5,12 +5,7 @@
     android:layout_height="match_parent"
     android:fillViewport="true">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/spacing_md">
-
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
                 <TextView style="@style/TextAppearance.USBApp.Headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" />
@@ -27,12 +22,17 @@
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/hero_title" android:textColor="@color/text_on_hero" android:textSize="20sp" android:textStyle="bold" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/hero_subtitle" android:textColor="@color/text_on_hero_muted" android:textSize="13sp" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md" android:orientation="horizontal">
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnInspectUsb" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:backgroundTint="#FFFFFF" android:text="@string/btn_inspect_usb" android:textColor="@color/navy_900" app:icon="@drawable/ic_usb" app:iconTint="@color/navy_900" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenFileBrowser" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/spacing_xs" android:layout_weight="1" android:backgroundTint="#FFFFFF" android:text="@string/btn_browse_files" android:textColor="@color/navy_900" android:textSize="12sp" app:icon="@drawable/ic_folder" app:iconTint="@color/navy_900" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnInspectUsb" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/nav_usb_diagnostics" android:textColor="#FFFFFF" android:textSize="12sp" app:icon="@drawable/ic_usb" app:iconTint="#FFFFFF" app:strokeColor="#80FFFFFF" />
             </LinearLayout>
         </LinearLayout>
 
-        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/section_select_role" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenHistory" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/btn_open_history" app:icon="@drawable/ic_history" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenReceived" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/btn_open_received" app:icon="@drawable/ic_receive" />
+        </LinearLayout>
 
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/section_select_role" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
             <com.google.android.material.card.MaterialCardView android:id="@+id/cardSenderMode" style="@style/Widget.USBApp.Card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/spacing_xs" android:layout_weight="1" android:clickable="true" android:focusable="true">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
@@ -43,7 +43,6 @@
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/sender_subtitle" android:textColor="@color/text_secondary" android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <com.google.android.material.card.MaterialCardView android:id="@+id/cardReceiverMode" style="@style/Widget.USBApp.Card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="1" android:clickable="true" android:focusable="true">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
                     <FrameLayout android:layout_width="@dimen/icon_box_size" android:layout_height="@dimen/icon_box_size" android:background="@drawable/bg_icon_container_purple">
@@ -98,13 +97,11 @@
         </com.google.android.material.card.MaterialCardView>
 
         <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/section_roadmap" />
-
         <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:layout_marginBottom="@dimen/spacing_md">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:orientation="horizontal" android:padding="@dimen/spacing_md">
                 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_marginTop="2dp" android:contentDescription="@string/section_roadmap" android:src="@drawable/ic_info" app:tint="@color/accent_purple_light" />
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/roadmap_summary" android:textColor="@color/text_secondary" android:textSize="13sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

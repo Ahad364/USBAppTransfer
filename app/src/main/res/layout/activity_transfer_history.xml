@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rootHistory" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg_primary" android:orientation="vertical" android:padding="@dimen/spacing_md">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnBackHistory" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/btn_back" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView style="@style/TextAppearance.USBApp.Headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/history_title" />
+            <TextView style="@style/TextAppearance.USBApp.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/history_subtitle" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnClearHistory" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/history_btn_clear" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/spacing_md" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerHistory" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:id="@+id/tvHistoryEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:text="@string/history_empty" android:textColor="@color/text_secondary" android:textSize="14sp" android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

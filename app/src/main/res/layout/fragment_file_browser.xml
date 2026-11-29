@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_md">
+
+    <TextView style="@style/TextAppearance.USBApp.Headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/files_title" />
+    <TextView style="@style/TextAppearance.USBApp.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/files_subtitle" />
+
+    <com.google.android.material.card.MaterialCardView android:id="@+id/cardPermissionBanner" style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/files_perm_explain" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnGrantMediaPermission" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/files_btn_grant_perm" android:textSize="12sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSafPickFiles" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/files_btn_saf_pick" android:textSize="12sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSafPickFolder" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/files_btn_saf_folder" android:textSize="12sp" />
+    </LinearLayout>
+
+    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSearchFiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/files_search_hint" android:singleLine="true" android:textSize="13sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:scrollbars="none">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/chipGroupCategories" android:layout_width="wrap_content" android:layout_height="wrap_content" app:selectionRequired="true" app:singleLine="true" app:singleSelection="true">
+            <com.google.android.material.chip.Chip android:id="@+id/chipAll" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/cat_all" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipPhotos" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cat_photos" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipVideos" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cat_videos" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipAudio" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cat_audio" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipDocs" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cat_docs" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipPdf" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cat_pdf" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipZip" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cat_zip" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipApk" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cat_apk" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/tvSelectionSummary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSelectAll" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/files_btn_select_all" android:textSize="12sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnClearSelection" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/files_btn_clear_sel" android:textSize="12sp" />
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView android:id="@+id/cardStorageWarning" style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:visibility="gone" app:strokeColor="@color/status_amber">
+        <TextView android:id="@+id/tvStorageWarning" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp" android:textColor="@color/status_amber" android:textSize="12sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressLoadingFiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerFiles" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:id="@+id/tvEmptyFilesState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="@dimen/spacing_lg" android:text="@string/files_empty_state" android:textColor="@color/text_secondary" android:textSize="13sp" android:visibility="gone" />
+    </FrameLayout>
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnQueueSelected" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_xs" android:enabled="false" android:text="@string/files_btn_queue_selected" />
+</LinearLayout>

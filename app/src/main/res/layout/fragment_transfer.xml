@@ -5,31 +5,31 @@
     android:layout_height="match_parent"
     android:fillViewport="true">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/spacing_md">
-
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
         <TextView style="@style/TextAppearance.USBApp.Headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/transfer_title" />
         <TextView style="@style/TextAppearance.USBApp.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/transfer_subtitle" />
 
         <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/transfer_section_link" />
-
         <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
                 <TextView android:id="@+id/tvUsbLinkSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="13sp" />
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
-                    <com.google.android.material.button.MaterialButton android:id="@+id/btnScanLink" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/transfer_btn_scan_link" app:icon="@drawable/ic_refresh" />
-                </LinearLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnScanLink" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:text="@string/transfer_btn_scan_link" app:icon="@drawable/ic_refresh" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/btnSwitchAoa" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_xs" android:text="@string/transfer_btn_switch_aoa" android:visibility="gone" app:icon="@drawable/ic_usb" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md">
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/transfer_section_queue" />
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
                 <TextView android:id="@+id/tvQueuedFilesSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/transfer_no_files_selected" android:textColor="@color/text_secondary" android:textSize="12sp" />
-                <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFiles" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:text="@string/transfer_btn_pick_files" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerQueue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:visibility="gone" />
+                <com.google.android.material.card.MaterialCardView android:id="@+id/cardTransferStorageWarning" style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:visibility="gone" app:strokeColor="@color/status_amber">
+                    <TextView android:id="@+id/tvTransferStorageWarning" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:textColor="@color/status_amber" android:textSize="12sp" />
+                </com.google.android.material.card.MaterialCardView>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFiles" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/transfer_btn_pick_files" android:textSize="12sp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnClearQueue" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/transfer_btn_clear_queue" android:textSize="12sp" android:visibility="gone" />
+                </LinearLayout>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
                     <com.google.android.material.button.MaterialButton android:id="@+id/btnStartSend" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/spacing_xs" android:layout_weight="1" android:enabled="false" android:text="@string/transfer_btn_start_send" android:textSize="12sp" app:icon="@drawable/ic_send" />
                     <com.google.android.material.button.MaterialButton android:id="@+id/btnStartReceive" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="1" android:enabled="false" android:text="@string/transfer_btn_start_receive" android:textSize="12sp" app:icon="@drawable/ic_receive" />
@@ -48,7 +48,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md" android:layout_marginBottom="@dimen/spacing_md">
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
                 <TextView android:id="@+id/tvTransferStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/transfer_progress_idle" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
                 <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressTransfer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:max="100" app:indicatorColor="@color/deep_blue_500" app:trackCornerRadius="6dp" />
@@ -57,6 +57,17 @@
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/transfer_saved_dir_label" android:textColor="@color/text_secondary" android:textSize="11sp" />
                 <TextView android:id="@+id/tvReceivedDirPath" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:textColor="@color/text_secondary" android:textSize="11sp" />
                 <com.google.android.material.button.MaterialButton android:id="@+id/btnCancelTransfer" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:enabled="false" android:text="@string/transfer_btn_cancel" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardTransferComplete" style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md" android:layout_marginBottom="@dimen/spacing_md" android:visibility="gone" app:strokeColor="@color/status_emerald">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/transfer_complete_title" android:textColor="@color/status_emerald" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvCompleteSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/text_primary" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnViewHistory" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/btn_open_history" android:textSize="12sp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenReceivedFiles" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/btn_open_received" android:textSize="12sp" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>

@@ -5,6 +5,7 @@
     <string name="offline_badge_text">100% Wired • Zero Wireless</string>
 
     <string name="nav_home">Dashboard</string>
+    <string name="nav_files">Files</string>
     <string name="nav_transfer">Transfer</string>
     <string name="nav_usb">USB Check</string>
     <string name="nav_usb_diagnostics">Diagnostics</string>
@@ -17,6 +18,9 @@
     <string name="btn_refresh">Refresh Check</string>
     <string name="btn_inspect_usb">Open USB Diagnostics</string>
     <string name="btn_open_transfer_engine">Open Transfer Engine</string>
+    <string name="btn_browse_files">Browse Files</string>
+    <string name="btn_open_history">History</string>
+    <string name="btn_open_received">Received Files</string>
 
     <string name="section_select_role">Select Device Role</string>
     <string name="sender_title">Sender Mode</string>
@@ -26,10 +30,10 @@
 
     <string name="role_none_selected_title">No Active Role Selected</string>
     <string name="role_none_selected_detail">Tap Sender Mode or Receiver Mode above to configure your wired session.</string>
-    <string name="role_sender_selected_title">Sender Mode Active (Transfer Engine Ready)</string>
-    <string name="role_sender_selected_detail">Use Transfer to initiate AOA wired connection and stream verified chunks.</string>
-    <string name="role_receiver_selected_title">Receiver Mode Active (Transfer Engine Ready)</string>
-    <string name="role_receiver_selected_detail">Use Transfer to listen on USB Accessory channel, verify SHA-256, and save files.</string>
+    <string name="role_sender_selected_title">Sender Mode Active (File Transfer Ready)</string>
+    <string name="role_sender_selected_detail">Browse files or pick SAF documents, add to queue, and send via USB-C.</string>
+    <string name="role_receiver_selected_title">Receiver Mode Active (File Transfer Ready)</string>
+    <string name="role_receiver_selected_detail">Listen on USB Accessory channel, verify SHA-256, and manage Received Files.</string>
 
     <string name="section_hardware_readiness">Live Device Readiness</string>
     <string name="label_device_model">Device</string>
@@ -49,7 +53,7 @@
     <string name="offline_check_failed">Unexpected network permission detected</string>
 
     <string name="section_roadmap">Development Phase Status</string>
-    <string name="roadmap_summary">Phase 3 (USB Transfer Engine) active.\nUpcoming: Phase 4 (File Browser &amp; History), Phase 5 (Installed Apps &amp; Split APKs).</string>
+    <string name="roadmap_summary">Phase 4 (General File Browser, SAF, Queue &amp; History) active.\nUpcoming: Phase 5 (Installed Apps &amp; Split APK Transfer).</string>
 
     <string name="usb_screen_title">USB Hardware Capability</string>
     <string name="usb_screen_subtitle">Authentic Android USB Manager &amp; system feature inspection</string>
@@ -82,21 +86,54 @@
     <string name="diag_section_troubleshooting">Troubleshooting &amp; Hardware Limits</string>
     <string name="diag_troubleshooting_body">1. Two Android phones connected via USB-C negotiate Host vs Peripheral at the hardware/CC layer. Public Android APIs cannot force hardware USB-C port roles.\n2. Only the USB Host phone sees the peer in UsbManager.getDeviceList().\n3. Both phones must use a proper USB-C data cable.\n4. Unlock the peer phone and accept USB permission prompts.\n5. Use an OTG adapter + USB-A-to-C cable if symmetric USB-C negotiation picks the wrong Host.</string>
 
+    <string name="files_title">File Browser</string>
+    <string name="files_subtitle">Browse local media or use Storage Access Framework for PDF, ZIP, APK &amp; folders</string>
+    <string name="files_perm_explain">Grant read media access to browse Photos, Videos, and Audio directly, or use SAF buttons below for Documents, PDFs, ZIPs, and APKs without broad storage permissions.</string>
+    <string name="files_btn_grant_perm">Grant Media Permission</string>
+    <string name="files_btn_saf_pick">Pick Files (SAF)</string>
+    <string name="files_btn_saf_folder">Browse Folder (SAF)</string>
+    <string name="files_search_hint">Search by filename…</string>
+    <string name="cat_all">All</string>
+    <string name="cat_photos">Photos</string>
+    <string name="cat_videos">Videos</string>
+    <string name="cat_audio">Audio</string>
+    <string name="cat_docs">Docs</string>
+    <string name="cat_pdf">PDF</string>
+    <string name="cat_zip">ZIP</string>
+    <string name="cat_apk">APK</string>
+    <string name="files_btn_select_all">Select All</string>
+    <string name="files_btn_clear_sel">Clear</string>
+    <string name="files_btn_queue_selected">Add Selected to Queue (%1$d)</string>
+    <string name="files_empty_state">No files matched. Grant media permission or use "Pick Files (SAF)" / "Browse Folder (SAF)" above.</string>
+    <string name="files_duplicate_badge">Duplicate</string>
+
     <string name="transfer_title">Wired Transfer Engine</string>
-    <string name="transfer_subtitle">AOA / USB Bulk session with SHA-256 verification and safe temp-file staging</string>
+    <string name="transfer_subtitle">Bulk queue, AOA / USB Bulk streaming, SHA-256 verification &amp; history</string>
     <string name="transfer_section_link">Wired USB Link Status</string>
+    <string name="transfer_section_queue">Bulk Transfer Queue</string>
     <string name="transfer_btn_scan_link">Check USB Link</string>
     <string name="transfer_btn_switch_aoa">Switch Peer to AOA Mode</string>
-    <string name="transfer_btn_pick_files">Select Files to Send</string>
-    <string name="transfer_btn_start_send">Start Wired Send</string>
+    <string name="transfer_btn_pick_files">Add via SAF Picker</string>
+    <string name="transfer_btn_clear_queue">Clear Queue</string>
+    <string name="transfer_btn_start_send">Start Bulk Send</string>
     <string name="transfer_btn_start_receive">Listen as Receiver</string>
     <string name="transfer_btn_cancel">Cancel Transfer</string>
     <string name="transfer_btn_accept_offer">Accept Transfer</string>
     <string name="transfer_btn_reject_offer">Reject</string>
-    <string name="transfer_no_files_selected">No files selected yet. Tap "Select Files to Send" first.</string>
+    <string name="transfer_no_files_selected">Queue is empty. Add items from File Browser or SAF Picker.</string>
     <string name="transfer_incoming_title">Incoming Wired Transfer Request</string>
     <string name="transfer_progress_idle">Idle — Connect two phones via USB-C data cable and check USB Link.</string>
-    <string name="transfer_saved_dir_label">Received Staging Root</string>
+    <string name="transfer_saved_dir_label">Received Files Directory</string>
+    <string name="transfer_complete_title">Transfer Session Finished</string>
+
+    <string name="history_title">Transfer History</string>
+    <string name="history_subtitle">Offline record of wired USB transfer sessions</string>
+    <string name="history_btn_clear">Clear</string>
+    <string name="history_empty">No transfer sessions recorded yet.</string>
+    <string name="received_title">Received Files</string>
+    <string name="received_subtitle">Verified files saved from wired USB transfers</string>
+    <string name="received_empty">No received files yet.</string>
+    <string name="btn_back">Back</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Theme appearance and offline manifest verification</string>

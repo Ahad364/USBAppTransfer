@@ -1,5 +1,6 @@
 package com.usbapptransfer.ui.home;
 
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -15,7 +16,9 @@ import com.usbapptransfer.R;
 import com.usbapptransfer.core.device.DeviceCapabilitySummary;
 import com.usbapptransfer.core.prefs.ThemePrefs;
 import com.usbapptransfer.databinding.FragmentHomeBinding;
+import com.usbapptransfer.ui.history.TransferHistoryActivity;
 import com.usbapptransfer.ui.main.MainActivity;
+import com.usbapptransfer.ui.received.ReceivedFilesActivity;
 
 public class HomeFragment extends Fragment {
 
@@ -31,31 +34,22 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
         binding.btnToggleTheme.setOnClickListener(v -> toggleThemeMode());
         binding.btnRefreshStatus.setOnClickListener(v -> refreshDashboardData());
-        binding.btnInspectUsb.setOnClickListener(v -> {
-            if (getActivity() instanceof MainActivity) {
-                ((MainActivity) getActivity()).navigateToUsbTab();
-            }
-        });
-        binding.btnOpenTransfer.setOnClickListener(v -> {
-            if (getActivity() instanceof MainActivity) {
-                ((MainActivity) getActivity()).navigateToTransferTab();
-            }
-        });
-
+        binding.btnInspectUsb.setOnClickListener(v -> { if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).navigateToUsbTab(); });
+        binding.btnOpenTransfer.setOnClickListener(v -> { if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).navigateToTransferTab(); });
+        binding.btnOpenFileBrowser.setOnClickListener(v -> { if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).navigateToFilesTab(); });
+        binding.btnOpenHistory.setOnClickListener(v -> startActivity(new Intent(requireContext(), TransferHistoryActivity.class)));
+        binding.btnOpenReceived.setOnClickListener(v -> startActivity(new Intent(requireContext(), ReceivedFilesActivity.class)));
         binding.cardSenderMode.setOnClickListener(v -> selectRole(ThemePrefs.ROLE_SENDER));
         binding.cardReceiverMode.setOnClickListener(v -> selectRole(ThemePrefs.ROLE_RECEIVER));
-
         refreshDashboardData();
         applyRoleSelectionUi(ThemePrefs.getSelectedRole(requireContext()));
     }
 
     private void toggleThemeMode() {
         int current = ThemePrefs.getSavedThemeMode(requireContext());
-        int next = (current == ThemePrefs.THEME_LIGHT) ? ThemePrefs.THEME_DARK : ThemePrefs.THEME_LIGHT;
-        ThemePrefs.saveThemeMode(requireContext(), next);
+        ThemePrefs.saveThemeMode(requireContext(), (current == ThemePrefs.THEME_LIGHT) ? ThemePrefs.THEME_DARK : ThemePrefs.THEME_LIGHT);
     }
 
     private void selectRole(String role) {
@@ -68,13 +62,11 @@ public class HomeFragment extends Fragment {
         int defaultStroke = ContextCompat.getColor(requireContext(), R.color.card_stroke);
         int activeStrokeWidth = getResources().getDimensionPixelSize(R.dimen.card_stroke_selected);
         int normalStrokeWidth = getResources().getDimensionPixelSize(R.dimen.card_stroke_normal);
-
         boolean isSender = ThemePrefs.ROLE_SENDER.equals(role);
         boolean isReceiver = ThemePrefs.ROLE_RECEIVER.equals(role);
 
         binding.cardSenderMode.setStrokeColor(ColorStateList.valueOf(isSender ? selectedStroke : defaultStroke));
         binding.cardSenderMode.setStrokeWidth(isSender ? activeStrokeWidth : normalStrokeWidth);
-
         binding.cardReceiverMode.setStrokeColor(ColorStateList.valueOf(isReceiver ? selectedStroke : defaultStroke));
         binding.cardReceiverMode.setStrokeWidth(isReceiver ? activeStrokeWidth : normalStrokeWidth);
 
@@ -98,20 +90,11 @@ public class HomeFragment extends Fragment {
         binding.tvDeviceModel.setText(summary.getDeviceModelLabel());
         binding.tvAndroidVersion.setText(summary.getAndroidVersionLabel());
         binding.tvUsbHostValue.setText(summary.isUsbHostSupported() ? getString(R.string.status_supported) : getString(R.string.status_not_reported));
-
         int totalConnected = summary.getAttachedUsbDevicesCount() + summary.getAttachedAccessoriesCount();
         binding.tvUsbAttachedCount.setText(getString(R.string.usb_connected_count_format, totalConnected));
-
-        String freeFormatted = DeviceCapabilitySummary.formatBytes(summary.getAvailableStorageBytes());
-        String totalFormatted = DeviceCapabilitySummary.formatBytes(summary.getTotalStorageBytes());
-        binding.tvStorageValue.setText(getString(R.string.storage_summary_format, freeFormatted, totalFormatted));
-
+        binding.tvStorageValue.setText(getString(R.string.storage_summary_format, DeviceCapabilitySummary.formatBytes(summary.getAvailableStorageBytes()), DeviceCapabilitySummary.formatBytes(summary.getTotalStorageBytes())));
         binding.tvOfflineSecurityStatus.setText(summary.hasZeroNetworkPermissions() ? getString(R.string.offline_verified_label) : getString(R.string.offline_check_failed));
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
-    }
+    @Override public void onDestroyView() { super.onDestroyView(); binding = null; }
 }
