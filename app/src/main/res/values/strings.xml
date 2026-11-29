@@ -19,6 +19,8 @@
     <string name="btn_inspect_usb">Open USB Diagnostics</string>
     <string name="btn_open_transfer_engine">Open Transfer Engine</string>
     <string name="btn_browse_files">Browse Files</string>
+    <string name="btn_installed_apps">Installed Apps</string>
+    <string name="btn_apk_installer">APK Installer</string>
     <string name="btn_open_history">History</string>
     <string name="btn_open_received">Received Files</string>
 
@@ -30,10 +32,10 @@
 
     <string name="role_none_selected_title">No Active Role Selected</string>
     <string name="role_none_selected_detail">Tap Sender Mode or Receiver Mode above to configure your wired session.</string>
-    <string name="role_sender_selected_title">Sender Mode Active (File Transfer Ready)</string>
-    <string name="role_sender_selected_detail">Browse files or pick SAF documents, add to queue, and send via USB-C.</string>
-    <string name="role_receiver_selected_title">Receiver Mode Active (File Transfer Ready)</string>
-    <string name="role_receiver_selected_detail">Listen on USB Accessory channel, verify SHA-256, and manage Received Files.</string>
+    <string name="role_sender_selected_title">Sender Mode Active (Apps &amp; Files Ready)</string>
+    <string name="role_sender_selected_detail">Pick Installed Apps (including Split APKs) or local files, queue them, and send via USB-C.</string>
+    <string name="role_receiver_selected_title">Receiver Mode Active (Apps &amp; Files Ready)</string>
+    <string name="role_receiver_selected_detail">Receive wired APKs &amp; files, verify SHA-256, and install via Android PackageInstaller.</string>
 
     <string name="section_hardware_readiness">Live Device Readiness</string>
     <string name="label_device_model">Device</string>
@@ -53,7 +55,7 @@
     <string name="offline_check_failed">Unexpected network permission detected</string>
 
     <string name="section_roadmap">Development Phase Status</string>
-    <string name="roadmap_summary">Phase 4 (General File Browser, SAF, Queue &amp; History) active.\nUpcoming: Phase 5 (Installed Apps &amp; Split APK Transfer).</string>
+    <string name="roadmap_summary">Phase 5 (Installed Apps, Split APK Extraction &amp; PackageInstaller) active.\nUpcoming: Phase 6 (Advanced Reliability &amp; Diagnostics).</string>
 
     <string name="usb_screen_title">USB Hardware Capability</string>
     <string name="usb_screen_subtitle">Authentic Android USB Manager &amp; system feature inspection</string>
@@ -114,13 +116,14 @@
     <string name="transfer_btn_scan_link">Check USB Link</string>
     <string name="transfer_btn_switch_aoa">Switch Peer to AOA Mode</string>
     <string name="transfer_btn_pick_files">Add via SAF Picker</string>
+    <string name="transfer_btn_add_apps">Add Apps</string>
     <string name="transfer_btn_clear_queue">Clear Queue</string>
     <string name="transfer_btn_start_send">Start Bulk Send</string>
     <string name="transfer_btn_start_receive">Listen as Receiver</string>
     <string name="transfer_btn_cancel">Cancel Transfer</string>
     <string name="transfer_btn_accept_offer">Accept Transfer</string>
     <string name="transfer_btn_reject_offer">Reject</string>
-    <string name="transfer_no_files_selected">Queue is empty. Add items from File Browser or SAF Picker.</string>
+    <string name="transfer_no_files_selected">Queue is empty. Add items from File Browser, Installed Apps, or SAF Picker.</string>
     <string name="transfer_incoming_title">Incoming Wired Transfer Request</string>
     <string name="transfer_progress_idle">Idle — Connect two phones via USB-C data cable and check USB Link.</string>
     <string name="transfer_saved_dir_label">Received Files Directory</string>
@@ -134,6 +137,28 @@
     <string name="received_subtitle">Verified files saved from wired USB transfers</string>
     <string name="received_empty">No received files yet.</string>
     <string name="btn_back">Back</string>
+
+    <!-- Phase 5 Installed Apps & APK Installation -->
+    <string name="apps_title">Installed Apps</string>
+    <string name="apps_subtitle">Extract &amp; send accessible base + split APKs (never private app data)</string>
+    <string name="apps_search_hint">Search app name or package…</string>
+    <string name="apps_filter_all">All</string>
+    <string name="apps_filter_user">User</string>
+    <string name="apps_filter_system">System</string>
+    <string name="apps_filter_split">Split APK</string>
+    <string name="apps_btn_queue">Queue Selected Apps (%1$d)</string>
+    <string name="apps_empty">No matching readable applications found.</string>
+
+    <string name="app_details_title">App Details</string>
+    <string name="app_details_extract">Extract APKs Locally</string>
+    <string name="app_details_queue">Add to Transfer Queue</string>
+
+    <string name="apk_install_title">APK Installation</string>
+    <string name="apk_install_subtitle">User-confirmed PackageInstaller for standalone &amp; Split APK sets</string>
+    <string name="apk_install_perm_msg">Allow "Install unknown apps" permission for USB App Transfer to run Android PackageInstaller sessions.</string>
+    <string name="apk_install_grant_btn">Open Install Permission Settings</string>
+    <string name="apk_install_empty">No received APK packages found in Received/.\nReceive an APK or Split APK bundle via USB-C first.</string>
+    <string name="apk_install_btn">Install Package</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Theme appearance and offline manifest verification</string>

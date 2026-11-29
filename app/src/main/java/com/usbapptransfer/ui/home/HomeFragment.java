@@ -16,6 +16,8 @@ import com.usbapptransfer.R;
 import com.usbapptransfer.core.device.DeviceCapabilitySummary;
 import com.usbapptransfer.core.prefs.ThemePrefs;
 import com.usbapptransfer.databinding.FragmentHomeBinding;
+import com.usbapptransfer.ui.apps.ApkInstallActivity;
+import com.usbapptransfer.ui.apps.InstalledAppsActivity;
 import com.usbapptransfer.ui.history.TransferHistoryActivity;
 import com.usbapptransfer.ui.main.MainActivity;
 import com.usbapptransfer.ui.received.ReceivedFilesActivity;
@@ -39,6 +41,8 @@ public class HomeFragment extends Fragment {
         binding.btnInspectUsb.setOnClickListener(v -> { if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).navigateToUsbTab(); });
         binding.btnOpenTransfer.setOnClickListener(v -> { if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).navigateToTransferTab(); });
         binding.btnOpenFileBrowser.setOnClickListener(v -> { if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).navigateToFilesTab(); });
+        binding.btnOpenInstalledApps.setOnClickListener(v -> startActivity(new Intent(requireContext(), InstalledAppsActivity.class)));
+        binding.btnOpenApkInstaller.setOnClickListener(v -> startActivity(new Intent(requireContext(), ApkInstallActivity.class)));
         binding.btnOpenHistory.setOnClickListener(v -> startActivity(new Intent(requireContext(), TransferHistoryActivity.class)));
         binding.btnOpenReceived.setOnClickListener(v -> startActivity(new Intent(requireContext(), ReceivedFilesActivity.class)));
         binding.cardSenderMode.setOnClickListener(v -> selectRole(ThemePrefs.ROLE_SENDER));

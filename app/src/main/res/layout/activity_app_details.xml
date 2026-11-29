@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rootAppDetails" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg_primary" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnBackAppDetails" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/btn_back" />
+            <TextView style="@style/TextAppearance.USBApp.Headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_details_title" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <ImageView android:id="@+id/ivDetailIcon" android:layout_width="56dp" android:layout_height="56dp" android:contentDescription="@string/app_details_title" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvDetailAppName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvDetailPackage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/deep_blue_500" android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:id="@+id/tvDetailVersion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="@color/text_primary" android:textSize="13sp" />
+                <TextView android:id="@+id/tvDetailSdkInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                <TextView android:id="@+id/tvDetailTotalSize" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/status_emerald" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvDetailBasePath" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:fontFamily="monospace" android:textColor="@color/text_secondary" android:textSize="11sp" />
+                <TextView android:id="@+id/tvDetailSplitsList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:fontFamily="monospace" android:textColor="@color/text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnQueueThisApp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md" android:text="@string/app_details_queue" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnExtractLocal" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_xs" android:text="@string/app_details_extract" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

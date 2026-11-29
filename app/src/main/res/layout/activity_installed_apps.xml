@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/rootInstalledApps" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg_primary" android:orientation="vertical" android:padding="@dimen/spacing_md">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnBackApps" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/btn_back" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView style="@style/TextAppearance.USBApp.Headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/apps_title" />
+            <TextView style="@style/TextAppearance.USBApp.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/apps_subtitle" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSearchApps" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/apps_search_hint" android:singleLine="true" android:textSize="13sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:scrollbars="none">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/chipGroupAppFilter" android:layout_width="wrap_content" android:layout_height="wrap_content" app:selectionRequired="true" app:singleLine="true" app:singleSelection="true">
+            <com.google.android.material.chip.Chip android:id="@+id/chipAppsUser" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/apps_filter_user" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipAppsAll" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/apps_filter_all" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipAppsSystem" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/apps_filter_system" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipAppsSplit" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/apps_filter_split" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/tvAppsSelectionSummary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnClearAppSelection" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/files_btn_clear_sel" android:textSize="12sp" />
+    </LinearLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressLoadingApps" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerInstalledApps" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:id="@+id/tvAppsEmptyState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:text="@string/apps_empty" android:textColor="@color/text_secondary" android:textSize="13sp" android:visibility="gone" />
+    </FrameLayout>
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnQueueSelectedApps" android:layout_width="match_parent" android:layout_height="wrap_content" android:enabled="false" android:text="@string/apps_btn_queue" />
+</LinearLayout>

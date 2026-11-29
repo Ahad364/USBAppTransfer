@@ -49,6 +49,8 @@ import com.usbapptransfer.core.usb.UsbAccessoryInspection;
 import com.usbapptransfer.core.usb.UsbConnectionManager;
 import com.usbapptransfer.core.usb.UsbDeviceInspection;
 import com.usbapptransfer.databinding.FragmentTransferBinding;
+import com.usbapptransfer.ui.apps.ApkInstallActivity;
+import com.usbapptransfer.ui.apps.InstalledAppsActivity;
 import com.usbapptransfer.ui.history.TransferHistoryActivity;
 import com.usbapptransfer.ui.received.ReceivedFilesActivity;
 
@@ -127,6 +129,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
         binding.btnScanLink.setOnClickListener(v -> refreshUsbLinkStatus());
         binding.btnSwitchAoa.setOnClickListener(v -> triggerAoaSwitch());
         binding.btnPickFiles.setOnClickListener(v -> filePickerLauncher.launch(new String[]{"*/*"}));
+        binding.btnAddAppsToQueue.setOnClickListener(v -> startActivity(new Intent(requireContext(), InstalledAppsActivity.class)));
         binding.btnClearQueue.setOnClickListener(v -> { queueManager.clear(); renderQueue(); refreshUsbLinkStatus(); });
         binding.btnStartSend.setOnClickListener(v -> startSenderSession());
         binding.btnStartReceive.setOnClickListener(v -> startReceiverSession());
@@ -135,6 +138,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
         binding.btnRejectOffer.setOnClickListener(v -> resolveIncomingOffer(false));
         binding.btnViewHistory.setOnClickListener(v -> startActivity(new Intent(requireContext(), TransferHistoryActivity.class)));
         binding.btnOpenReceivedFiles.setOnClickListener(v -> startActivity(new Intent(requireContext(), ReceivedFilesActivity.class)));
+        binding.btnOpenApkInstallerFromComplete.setOnClickListener(v -> startActivity(new Intent(requireContext(), ApkInstallActivity.class)));
 
         renderQueue();
         refreshUsbLinkStatus();
@@ -386,6 +390,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
         if (binding == null) return;
         binding.btnCancelTransfer.setEnabled(running);
         binding.btnPickFiles.setEnabled(!running);
+        binding.btnAddAppsToQueue.setEnabled(!running);
         binding.btnClearQueue.setEnabled(!running);
         if (running) {
             binding.btnStartSend.setEnabled(false);

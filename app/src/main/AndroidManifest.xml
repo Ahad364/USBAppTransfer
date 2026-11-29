@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Strict Wired-Only Policy: No INTERNET, No WIFI, No BLUETOOTH permissions -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
@@ -7,6 +8,8 @@
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
     <uses-feature android:name="android.hardware.usb.accessory" android:required="false" />
@@ -36,6 +39,9 @@
 
         <activity android:name=".ui.history.TransferHistoryActivity" android:exported="false" />
         <activity android:name=".ui.received.ReceivedFilesActivity" android:exported="false" />
+        <activity android:name=".ui.apps.InstalledAppsActivity" android:exported="false" />
+        <activity android:name=".ui.apps.AppDetailsActivity" android:exported="false" />
+        <activity android:name=".ui.apps.ApkInstallActivity" android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

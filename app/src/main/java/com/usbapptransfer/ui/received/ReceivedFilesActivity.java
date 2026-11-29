@@ -22,6 +22,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.usbapptransfer.core.device.DeviceCapabilitySummary;
 import com.usbapptransfer.core.protocol.Sha256Helper;
 import com.usbapptransfer.databinding.ActivityReceivedFilesBinding;
+import com.usbapptransfer.ui.apps.ApkInstallActivity;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -66,6 +67,7 @@ public class ReceivedFilesActivity extends AppCompatActivity implements Received
 
         binding.btnBackReceived.setOnClickListener(v -> finish());
         binding.btnRefreshReceived.setOnClickListener(v -> reloadFiles());
+        binding.btnLaunchApkInstaller.setOnClickListener(v -> startActivity(new Intent(this, ApkInstallActivity.class)));
         reloadFiles();
     }
 

@@ -1,5 +1,6 @@
 package com.usbapptransfer.ui.main;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -20,6 +21,7 @@ import com.usbapptransfer.ui.usb.UsbDiagnosticsFragment;
 
 public class MainActivity extends AppCompatActivity {
 
+    public static final String EXTRA_OPEN_TAB = "extra_open_tab";
     private static final String KEY_SELECTED_TAB = "selected_tab_id";
 
     private ActivityMainBinding binding;
@@ -42,7 +44,9 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState != null) {
             currentTabId = savedInstanceState.getInt(KEY_SELECTED_TAB, R.id.nav_home);
         } else {
-            showFragmentForTab(R.id.nav_home);
+            int requested = getIntent() != null ? getIntent().getIntExtra(EXTRA_OPEN_TAB, R.id.nav_home) : R.id.nav_home;
+            currentTabId = requested;
+            showFragmentForTab(currentTabId);
         }
 
         binding.bottomNavigation.setSelectedItemId(currentTabId);
@@ -53,6 +57,16 @@ public class MainActivity extends AppCompatActivity {
             showFragmentForTab(itemId);
             return true;
         });
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent != null && intent.hasExtra(EXTRA_OPEN_TAB)) {
+            int requested = intent.getIntExtra(EXTRA_OPEN_TAB, R.id.nav_home);
+            binding.bottomNavigation.setSelectedItemId(requested);
+        }
     }
 
     public void navigateToUsbTab() { binding.bottomNavigation.setSelectedItemId(R.id.nav_usb); }
