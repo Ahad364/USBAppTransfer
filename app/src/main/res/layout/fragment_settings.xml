@@ -5,17 +5,11 @@
     android:layout_height="match_parent"
     android:fillViewport="true">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/spacing_md">
-
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
         <TextView style="@style/TextAppearance.USBApp.Headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings_title" />
         <TextView style="@style/TextAppearance.USBApp.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/settings_subtitle" />
 
         <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/label_appearance" />
-
         <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
                 <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/toggleThemeGroup" android:layout_width="match_parent" android:layout_height="wrap_content" app:selectionRequired="true" app:singleSelection="true">
@@ -26,9 +20,25 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/label_build_info" />
-
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/label_language" />
         <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
+                <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/toggleLanguageGroup" android:layout_width="match_parent" android:layout_height="wrap_content" app:selectionRequired="true" app:singleSelection="true">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btn_lang_en" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/lang_english" android:textSize="12sp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btn_lang_bn" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/lang_bengali" android:textSize="12sp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btn_lang_system" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/theme_system" android:textSize="12sp" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/label_info_guide" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenOnboardingFromSettings" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/btn_replay_onboarding" android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenAbout" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="1" android:text="@string/about_title" android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/label_build_info" />
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:layout_marginBottom="@dimen/spacing_md">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_package_name" android:textColor="@color/text_secondary" android:textSize="12sp" />
                 <TextView android:id="@+id/tvAppPackageId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />

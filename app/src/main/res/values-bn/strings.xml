@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">USB App Transfer</string>
+    <string name="app_tagline">সরাসরি USB-C তারের মাধ্যমে অ্যান্ড্রয়েড ফাইল ও অ্যাপ ট্রান্সফার</string>
+    <string name="offline_badge_text">১০০% তারযুক্ত • কোনো ওয়্যারলেস নয়</string>
+
+    <string name="nav_home">হোম</string>
+    <string name="nav_files">ফাইল</string>
+    <string name="nav_transfer">ট্রান্সফার</string>
+    <string name="nav_usb">USB চেক</string>
+    <string name="nav_usb_diagnostics">ডায়াগনস্টিকস</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <string name="dashboard_header_subtitle">সরাসরি USB-C ডেটা পাইপলাইন</string>
+    <string name="hero_title">তারযুক্ত ট্রান্সফার সিস্টেম</string>
+    <string name="hero_subtitle">সম্পূর্ণ অফলাইন। কোনো Wi-Fi, Bluetooth, Hotspot বা Cloud ব্যবহার করা হয় না।</string>
+    <string name="btn_toggle_theme">থিম বদলান</string>
+    <string name="btn_refresh">রিফ্রেশ</string>
+    <string name="btn_inspect_usb">USB ডায়াগনস্টিকস</string>
+    <string name="btn_open_transfer_engine">ট্রান্সফার ইঞ্জিন খুলুন</string>
+    <string name="btn_browse_files">ফাইল ব্রাউজ</string>
+    <string name="btn_installed_apps">ইনস্টলড অ্যাপ</string>
+    <string name="btn_apk_installer">APK ইনস্টলার</string>
+    <string name="btn_open_history">হিস্ট্রি</string>
+    <string name="btn_open_received">রিসিভড ফাইল</string>
+
+    <string name="section_select_role">ফোনের মোড নির্বাচন করুন</string>
+    <string name="sender_title">সেন্ডার মোড</string>
+    <string name="sender_subtitle">USB-C দিয়ে পাঠানোর জন্য অ্যাপ ও ফাইল বাছাই করুন</string>
+    <string name="receiver_title">রিসিভার মোড</string>
+    <string name="receiver_subtitle">আগত ফাইল গ্রহণ ও SHA-256 যাচাই করুন</string>
+
+    <string name="role_none_selected_title">কোনো মোড নির্বাচন করা হয়নি</string>
+    <string name="role_none_selected_detail">আপনার ট্রান্সফার সেশন সাজাতে সেন্ডার অথবা রিসিভার মোডে ট্যাপ করুন।</string>
+    <string name="role_sender_selected_title">সেন্ডার মোড সক্রিয় (প্রস্তুত)</string>
+    <string name="role_sender_selected_detail">অ্যাপ (Split APK সহ) বা ফাইল কিউতে যোগ করে USB-C দিয়ে পাঠান।</string>
+    <string name="role_receiver_selected_title">রিসিভার মোড সক্রিয় (প্রস্তুত)</string>
+    <string name="role_receiver_selected_detail">তারযুক্ত APK ও ফাইল গ্রহণ করুন, SHA-256 যাচাই করুন এবং PackageInstaller দিয়ে ইনস্টল করুন।</string>
+
+    <string name="section_hardware_readiness">ডিভাইসের বর্তমান অবস্থা</string>
+    <string name="label_device_model">ডিভাইস</string>
+    <string name="label_android_version">সিস্টেম</string>
+    <string name="label_usb_host">USB Host সুবিধা</string>
+    <string name="label_usb_attached">সংযুক্ত USB</string>
+    <string name="label_storage">ইন্টারনাল স্টোরেজ</string>
+    <string name="label_offline_audit">নেটওয়ার্ক অডিট</string>
+
+    <string name="status_supported">সমর্থিত</string>
+    <string name="status_not_reported">রিপোর্ট পাওয়া যায়নি</string>
+    <string name="status_available">উপলব্ধ</string>
+    <string name="status_unavailable">উপলব্ধ নয়</string>
+    <string name="usb_connected_count_format">%1$dটি সংযুক্ত</string>
+    <string name="storage_summary_format">%1$s খালি / %2$s</string>
+    <string name="offline_verified_label">কোনো নেটওয়ার্ক/ওয়্যারলেস পারমিশন নেই</string>
+    <string name="offline_check_failed">অপ্রত্যাশিত নেটওয়ার্ক পারমিশন পাওয়া গেছে</string>
+
+    <string name="section_roadmap">ডেভেলপমেন্ট অবস্থা</string>
+    <string name="roadmap_summary">Phase 7 (ডার্ক/লাইট থিম, বাংলা ও ইংরেজি ভাষা, অনবোর্ডিং ও About) সক্রিয়।\nপরবর্তী: Phase 8 (চূড়ান্ত পরীক্ষা ও ZIP প্যাকেজিং)।</string>
+
+    <string name="usb_screen_title">USB হার্ডওয়্যার সক্ষমতা</string>
+    <string name="usb_screen_subtitle">Android USB Manager ও সিস্টেম ফিচার পরীক্ষা</string>
+    <string name="label_usb_manager">UsbManager সার্ভিস</string>
+    <string name="label_usb_accessory">USB Accessory সুবিধা</string>
+    <string name="label_attached_devices">সংযুক্ত ডিভাইস / Accessory</string>
+    <string name="usb_no_devices_attached">বর্তমানে কোনো USB ডিভাইস বা Accessory সংযুক্ত নেই।</string>
+    <string name="btn_run_usb_check">হার্ডওয়্যার চেক করুন</string>
+    <string name="usb_limitation_title">গুরুত্বপূর্ণ USB-C হার্ডওয়্যার নোট</string>
+    <string name="usb_limitation_body">সরাসরি ফোন-টু-ফোন USB-C যোগাযোগের জন্য একটি ফোনকে USB Host এবং অপরটিকে USB Peripheral/Accessory মোডে থাকতে হয়।</string>
+
+    <string name="diag_title">USB ডায়াগনস্টিকস</string>
+    <string name="diag_subtitle">লাইভ USB Host/Accessory, এন্ডপয়েন্ট, ডিভাইস তথ্য ও এরর লগ</string>
+    <string name="diag_section_role">USB রোল ও সাবসিস্টেম অবস্থা</string>
+    <string name="diag_section_events">লাইভ কানেকশন ইভেন্ট</string>
+    <string name="diag_events_waiting">USB সংযোগ, বিচ্ছিন্ন ও পারমিশন ইভেন্টের জন্য অপেক্ষমাণ…</string>
+    <string name="diag_section_host_devices">পাওয়া USB Host ডিভাইস</string>
+    <string name="diag_section_accessories">পাওয়া USB Accessory (AOA)</string>
+    <string name="diag_no_host_devices">Host মোডে কোনো USB ডিভাইস পাওয়া যায়নি।\nদুটি ফোন USB-C দিয়ে যুক্ত থাকলে সিস্টেম USB সেটিংস থেকে Host রোল দেখুন অথবা OTG অ্যাডাপ্টার ব্যবহার করুন।</string>
+    <string name="diag_no_accessories">কোনো USB Accessory (AOA) হোস্ট পাওয়া যায়নি।</string>
+    <string name="diag_btn_refresh">USB স্ক্যান</string>
+    <string name="diag_btn_request_permission">পারমিশন দিন</string>
+    <string name="diag_btn_test_feasibility">ফিজিবিলিটি টেস্ট</string>
+    <string name="diag_btn_test_accessory">Accessory FD টেস্ট</string>
+    <string name="diag_permission_granted">পারমিশন আছে</string>
+    <string name="diag_permission_needed">পারমিশন প্রয়োজন</string>
+    <string name="diag_section_feasibility">কমিউনিকেশন ফিজিবিলিটি ফলাফল</string>
+    <string name="diag_feasibility_idle">পারমিশন পাওয়া ডিভাইস বা Accessory-তে "ফিজিবিলিটি টেস্ট" চালিয়ে আসল যোগাযোগ সক্ষমতা যাচাই করুন।</string>
+    <string name="diag_feasibility_running">USB ফিজিবিলিটি পরীক্ষা চলছে…</string>
+    <string name="diag_section_device_specs">ডিভাইস, ABI ও স্টোরেজ তথ্য</string>
+    <string name="diag_section_errors">অফলাইন এরর রিপোর্ট লগ</string>
+    <string name="diag_no_errors">এখনো কোনো USB, ট্রান্সফার বা ইনস্টল এরর রেকর্ড হয়নি।</string>
+    <string name="diag_btn_copy_report">সম্পূর্ণ ডায়াগনস্টিক রিপোর্ট কপি করুন</string>
+    <string name="diag_btn_clear_errors">লগ মুছুন</string>
+    <string name="diag_section_troubleshooting">সমস্যা সমাধান ও হার্ডওয়্যার সীমাবদ্ধতা</string>
+    <string name="diag_troubleshooting_body">১. দুটি Android ফোন USB-C দিয়ে যুক্ত হলে হার্ডওয়্যার লেভেলে Host ও Peripheral নির্ধারিত হয়।\n২. শুধুমাত্র USB Host ফোনই UsbManager.getDeviceList()-এ অপর ফোনকে দেখতে পায়।\n৩. অবশ্যই ভালো ডেটা কেবল ব্যবহার করুন (শুধু চার্জিং কেবল কাজ করবে না)।\n৪. অপর ফোনের স্ক্রিন আনলক রাখুন এবং USB পারমিশন দিন।\n৫. রোল পরিবর্তন না হলে একটি ফোনে OTG অ্যাডাপ্টার ব্যবহার করুন।</string>
+
+    <string name="files_title">ফাইল ব্রাউজার</string>
+    <string name="files_subtitle">মিডিয়া অথবা SAF দিয়ে PDF, ZIP, APK ও ফোল্ডার বাছাই করুন</string>
+    <string name="files_perm_explain">ছবি, ভিডিও ও অডিও দেখতে মিডিয়া পারমিশন দিন, অথবা পারমিশন ছাড়াই নিচের SAF বাটন দিয়ে ডকুমেন্ট, PDF, ZIP ও APK নির্বাচন করুন।</string>
+    <string name="files_btn_grant_perm">মিডিয়া পারমিশন দিন</string>
+    <string name="files_btn_saf_pick">ফাইল বাছুন (SAF)</string>
+    <string name="files_btn_saf_folder">ফোল্ডার খুলুন (SAF)</string>
+    <string name="files_search_hint">ফাইলের নাম দিয়ে খুঁজুন…</string>
+    <string name="cat_all">সব</string>
+    <string name="cat_photos">ছবি</string>
+    <string name="cat_videos">ভিডিও</string>
+    <string name="cat_audio">অডিও</string>
+    <string name="cat_docs">ডকস</string>
+    <string name="cat_pdf">PDF</string>
+    <string name="cat_zip">ZIP</string>
+    <string name="cat_apk">APK</string>
+    <string name="files_btn_select_all">সব বাছুন</string>
+    <string name="files_btn_clear_sel">মুছুন</string>
+    <string name="files_btn_queue_selected">কিউতে যোগ করুন (%1$d)</string>
+    <string name="files_empty_state">কোনো ফাইল পাওয়া যায়নি। মিডিয়া পারমিশন দিন অথবা SAF বাটন ব্যবহার করুন।</string>
+    <string name="files_duplicate_badge">ডুপ্লিকেট</string>
+
+    <string name="transfer_title">তারযুক্ত ট্রান্সফার ইঞ্জিন</string>
+    <string name="transfer_subtitle">বাল্ক কিউ, AOA / USB Bulk স্ট্রিমিং, SHA-256 যাচাই ও রিট্রাই</string>
+    <string name="transfer_section_link">USB সংযোগের অবস্থা</string>
+    <string name="transfer_section_queue">ট্রান্সফার কিউ</string>
+    <string name="transfer_btn_scan_link">USB লিংক চেক</string>
+    <string name="transfer_btn_switch_aoa">অপর ফোনকে AOA মোডে নিন</string>
+    <string name="transfer_btn_pick_files">SAF দিয়ে ফাইল</string>
+    <string name="transfer_btn_add_apps">অ্যাপ যোগ করুন</string>
+    <string name="transfer_btn_clear_queue">কিউ খালি করুন</string>
+    <string name="transfer_btn_start_send">পাঠানো শুরু করুন</string>
+    <string name="transfer_btn_start_receive">রিসিভার হিসেবে শুনুন</string>
+    <string name="transfer_btn_cancel">ট্রান্সফার বাতিল</string>
+    <string name="transfer_btn_retry">পুনরায় চেষ্টা করুন</string>
+    <string name="transfer_btn_accept_offer">গ্রহণ করুন</string>
+    <string name="transfer_btn_reject_offer">বাতিল</string>
+    <string name="transfer_no_files_selected">কিউ খালি। ফাইল ব্রাউজার, ইনস্টলড অ্যাপ বা SAF থেকে ফাইল যোগ করুন।</string>
+    <string name="transfer_incoming_title">নতুন তারযুক্ত ট্রান্সফার অনুরোধ</string>
+    <string name="transfer_progress_idle">অপেক্ষমাণ — USB-C ডেটা কেবল দিয়ে ফোন দুটি যুক্ত করে লিংক চেক করুন।</string>
+    <string name="transfer_saved_dir_label">ফাইল সেভ হওয়ার ফোল্ডার</string>
+    <string name="transfer_complete_title">ট্রান্সফার সেশনের ফলাফল</string>
+
+    <string name="history_title">ট্রান্সফার হিস্ট্রি</string>
+    <string name="history_subtitle">তারযুক্ত ট্রান্সফারের সংরক্ষিত রেকর্ড</string>
+    <string name="history_search_hint">ফাইলের নাম, ডিভাইস বা SHA-256 খুঁজুন…</string>
+    <string name="history_filter_all">সব</string>
+    <string name="history_filter_sent">পাঠানো</string>
+    <string name="history_filter_received">গৃহীত</string>
+    <string name="history_filter_failed">ব্যর্থ/বাতিল</string>
+    <string name="history_btn_clear">মুছুন</string>
+    <string name="history_empty">কোনো ট্রান্সফার হিস্ট্রি পাওয়া যায়নি।</string>
+    <string name="received_title">রিসিভড ফাইল</string>
+    <string name="received_subtitle">USB-C দিয়ে পাওয়া ও যাচাইকৃত ফাইল</string>
+    <string name="received_empty">এখনো কোনো ফাইল গ্রহণ করা হয়নি।</string>
+    <string name="btn_back">পিছনে</string>
+
+    <string name="apps_title">ইনস্টল করা অ্যাপ</string>
+    <string name="apps_subtitle">ব্যবহারযোগ্য Base ও Split APK এক্সট্র্যাক্ট ও শেয়ার করুন</string>
+    <string name="apps_search_hint">অ্যাপ বা প্যাকেজের নাম খুঁজুন…</string>
+    <string name="apps_filter_all">সব</string>
+    <string name="apps_filter_user">ইউজার</string>
+    <string name="apps_filter_system">সিস্টেম</string>
+    <string name="apps_filter_split">Split APK</string>
+    <string name="apps_btn_queue">নির্বাচিত অ্যাপ কিউতে দিন (%1$d)</string>
+    <string name="apps_empty">কোনো পঠনযোগ্য অ্যাপ পাওয়া যায়নি।</string>
+
+    <string name="app_details_title">অ্যাপের বিস্তারিত</string>
+    <string name="app_details_extract">ফোনে APK এক্সট্র্যাক্ট করুন</string>
+    <string name="app_details_queue">ট্রান্সফার কিউতে যোগ করুন</string>
+
+    <string name="apk_install_title">APK ইনস্টলেশন</string>
+    <string name="apk_install_subtitle">ইউজার-কনফার্মড PackageInstaller (সাধারণ ও Split APK)</string>
+    <string name="apk_install_perm_msg">PackageInstaller দিয়ে অ্যাপ ইনস্টল করতে "Install unknown apps" পারমিশন চালু করুন।</string>
+    <string name="apk_install_grant_btn">ইনস্টল পারমিশন সেটিংস খুলুন</string>
+    <string name="apk_install_empty">Received ফোল্ডারে কোনো APK পাওয়া যায়নি।\nপ্রথমে USB-C দিয়ে একটি APK বা Split APK গ্রহণ করুন।</string>
+    <string name="apk_install_btn">প্যাকেজ ইনস্টল করুন</string>
+
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_subtitle">থিম, ভাষা, গাইড ও অফলাইন নিরাপত্তা অডিট</string>
+    <string name="label_appearance">অ্যাপ থিম</string>
+    <string name="theme_dark">ডার্ক নেভি</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="label_language">ভাষা (Language)</string>
+    <string name="lang_english">English</string>
+    <string name="lang_bengali">বাংলা</string>
+    <string name="label_info_guide">গাইড ও তথ্য</string>
+    <string name="btn_replay_onboarding">অনবোর্ডিং দেখুন</string>
+    <string name="label_build_info">বিল্ড ও নিরাপত্তা অডিট</string>
+    <string name="label_package_name">প্যাকেজ আইডি</string>
+    <string name="label_version">ভার্সন</string>
+    <string name="label_manifest_audit">ম্যানিফেস্ট অডিট</string>
+    <string name="offline_audit_pass">যাচাইকৃত: সম্পূর্ণ অফলাইন বিল্ড (Internet, Wi-Fi ও Bluetooth নেই)</string>
+
+    <string name="onboard_skip">এড়িয়ে যান</string>
+    <string name="onboard_prev">আগের ধাপ</string>
+    <string name="onboard_next">পরবর্তী</string>
+    <string name="onboard_get_started">শুরু করুন</string>
+    <string name="onboard_step_format">ধাপ %1$d / %2$d</string>
+    <string name="onboard_step1_title">১০০% তারযুক্ত USB-C ট্রান্সফার</string>
+    <string name="onboard_step1_body">USB App Transfer শুধুমাত্র সরাসরি USB-C ডেটা কেবলের মাধ্যমে কাজ করে। এখানে কোনো Wi-Fi, Bluetooth, Hotspot বা ইন্টারনেট ব্যবহার করা হয় না।</string>
+    <string name="onboard_step2_title">USB Host ও Accessory ভূমিকা</string>
+    <string name="onboard_step2_body">উভয় ফোনেই এই অ্যাপ ইনস্টল থাকতে হবে। একটি ফোন USB Host হয়ে অপর ফোনের সাথে AOA সংযোগ তৈরি করে। প্রয়োজনে Diagnostics ট্যাব বা OTG অ্যাডাপ্টার ব্যবহার করুন।</string>
+    <string name="onboard_step3_title">নিরাপদ ও SHA-256 যাচাইকৃত</string>
+    <string name="onboard_step3_body">প্রতিটি ফাইল ও APK সেভ হওয়ার আগে SHA-256 দিয়ে যাচাই করা হয় এবং APK ইনস্টলেশনে Android-এর অফিশিয়াল PackageInstaller অনুমোদন নেওয়া হয়।</string>
+
+    <string name="about_title">অ্যাপ সম্পর্কে (About)</string>
+    <string name="about_description">USB App Transfer একটি নেটিভ জাভা অ্যান্ড্রয়েড অ্যাপ যা সরাসরি অফলাইন USB-C তারের মাধ্যমে ফাইল ও APK ট্রান্সফারের জন্য তৈরি।\n\n• সমর্থিত ভার্সন: Android 8.0 (API 26) থেকে Android 15 (API 35)\n• সম্পূর্ণ অফলাইন: কোনো ইন্টারনেট বা ওয়্যারলেস পারমিশন নেই\n• নিরাপত্তা: Frame CRC-32 + SHA-256 যাচাই\n• অ্যাপ প্যাকেজ: ব্যবহারযোগ্য Base ও Split APK এক্সট্র্যাকশন ও নিরাপদ PackageInstaller</string>
+</resources>

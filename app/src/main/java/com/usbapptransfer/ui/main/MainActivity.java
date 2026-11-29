@@ -88,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         getSupportFragmentManager().beginTransaction()
-                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+                .setCustomAnimations(R.anim.fade_in_fast, R.anim.fade_out_fast)
                 .replace(R.id.fragment_container, target)
                 .commit();
     }

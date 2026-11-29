@@ -13,22 +13,26 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.usbapptransfer.core.prefs.ThemePrefs;
 import com.usbapptransfer.databinding.ActivitySplashBinding;
 import com.usbapptransfer.ui.main.MainActivity;
+import com.usbapptransfer.ui.onboarding.OnboardingActivity;
 
 @SuppressLint("CustomSplashScreen")
 public class SplashActivity extends AppCompatActivity {
 
-    private static final long SPLASH_DELAY_MS = 1350L;
+    private static final long SPLASH_DELAY_MS = 1200L;
 
     private ActivitySplashBinding binding;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable launchMainRunnable = new Runnable() {
+    private final Runnable launchNextRunnable = new Runnable() {
         @Override
         public void run() {
             if (!isFinishing() && !isDestroyed()) {
-                Intent intent = new Intent(SplashActivity.this, MainActivity.class);
-                startActivity(intent);
+                Class<?> nextScreen = ThemePrefs.isOnboardingCompleted(SplashActivity.this)
+                        ? MainActivity.class
+                        : OnboardingActivity.class;
+                startActivity(new Intent(SplashActivity.this, nextScreen));
                 overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
                 finish();
             }
@@ -49,7 +53,7 @@ public class SplashActivity extends AppCompatActivity {
         });
 
         animateIntro();
-        handler.postDelayed(launchMainRunnable, SPLASH_DELAY_MS);
+        handler.postDelayed(launchNextRunnable, SPLASH_DELAY_MS);
     }
 
     private void animateIntro() {
@@ -61,15 +65,15 @@ public class SplashActivity extends AppCompatActivity {
         binding.offlineBadge.setAlpha(0f);
 
         binding.logoContainer.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                .setDuration(550L).setInterpolator(new DecelerateInterpolator()).start();
-        binding.titleGroup.animate().alpha(1f).translationY(0f).setStartDelay(180L)
                 .setDuration(500L).setInterpolator(new DecelerateInterpolator()).start();
-        binding.offlineBadge.animate().alpha(1f).setStartDelay(320L).setDuration(450L).start();
+        binding.titleGroup.animate().alpha(1f).translationY(0f).setStartDelay(160L)
+                .setDuration(450L).setInterpolator(new DecelerateInterpolator()).start();
+        binding.offlineBadge.animate().alpha(1f).setStartDelay(280L).setDuration(400L).start();
     }
 
     @Override
     protected void onDestroy() {
-        handler.removeCallbacks(launchMainRunnable);
+        handler.removeCallbacks(launchNextRunnable);
         super.onDestroy();
     }
 }

@@ -55,7 +55,7 @@
     <string name="offline_check_failed">Unexpected network permission detected</string>
 
     <string name="section_roadmap">Development Phase Status</string>
-    <string name="roadmap_summary">Phase 6 (Retry, Compatibility Checker, Advanced Diagnostics &amp; History Filters) active.\nUpcoming: Phase 7 (Theme Polish, Bengali/English, Onboarding &amp; About).</string>
+    <string name="roadmap_summary">Phase 7 (Dark/Light Themes, Bengali &amp; English, Onboarding &amp; About) active.\nUpcoming: Phase 8 (Final Verification &amp; Packaging).</string>
 
     <string name="usb_screen_title">USB Hardware Capability</string>
     <string name="usb_screen_subtitle">Authentic Android USB Manager &amp; system feature inspection</string>
@@ -171,14 +171,34 @@
     <string name="apk_install_btn">Install Package</string>
 
     <string name="settings_title">Settings</string>
-    <string name="settings_subtitle">Theme appearance and offline manifest verification</string>
+    <string name="settings_subtitle">Theme, language, onboarding, and offline manifest verification</string>
     <string name="label_appearance">App Theme</string>
     <string name="theme_dark">Dark Navy</string>
     <string name="theme_light">Light</string>
     <string name="theme_system">System</string>
+    <string name="label_language">Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_bengali">বাংলা</string>
+    <string name="label_info_guide">Guide &amp; Info</string>
+    <string name="btn_replay_onboarding">View Onboarding</string>
     <string name="label_build_info">Build &amp; Security Audit</string>
     <string name="label_package_name">Package ID</string>
     <string name="label_version">Version</string>
     <string name="label_manifest_audit">Manifest Audit</string>
     <string name="offline_audit_pass">Verified: Offline-only build (No Internet, Wi-Fi, or Bluetooth)</string>
+
+    <string name="onboard_skip">Skip</string>
+    <string name="onboard_prev">Previous</string>
+    <string name="onboard_next">Next</string>
+    <string name="onboard_get_started">Get Started</string>
+    <string name="onboard_step_format">Step %1$d of %2$d</string>
+    <string name="onboard_step1_title">100% Wired USB-C Transfer</string>
+    <string name="onboard_step1_body">USB App Transfer works exclusively over a physical USB-C data cable. No Wi-Fi, Bluetooth, Hotspot, or Internet is ever used or requested.</string>
+    <string name="onboard_step2_title">USB Host &amp; Accessory Roles</string>
+    <string name="onboard_step2_body">Both phones must install this app. One phone acts as USB Host and negotiates Android Open Accessory (AOA) mode with the peer phone. Use Diagnostics if your phones need role adjustment or an OTG adapter.</string>
+    <string name="onboard_step3_title">Verified &amp; Safe by Design</string>
+    <string name="onboard_step3_body">Every file and APK transfer is verified with SHA-256 before saving. APK installations always use the official Android PackageInstaller confirmation prompt.</string>
+
+    <string name="about_title">About</string>
+    <string name="about_description">USB App Transfer is a native Java Android application built for direct, offline, wired Android-to-Android file and APK transfer.\n\n• Supported Android versions: Android 8.0 (API 26) to Android 15 (API 35)\n• Strictly offline: zero network or wireless permissions\n• Integrity: Frame CRC-32 + end-to-end SHA-256 verification\n• App packages: Accessible base &amp; split APK extraction with standard PackageInstaller confirmation</string>
 </resources>

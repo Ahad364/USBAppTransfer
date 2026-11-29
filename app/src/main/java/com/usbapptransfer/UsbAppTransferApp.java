@@ -10,5 +10,6 @@ public class UsbAppTransferApp extends Application {
     public void onCreate() {
         super.onCreate();
         ThemePrefs.applySavedTheme(this);
+        ThemePrefs.applySavedLanguage(this);
     }
 }
