@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Build & Unit Test Debug APK
+    name: Build, Test & Package USBAppTransfer
     runs-on: ubuntu-latest
 
     steps:
@@ -39,15 +39,29 @@ jobs:
           fi
           chmod +x gradlew
 
-      - name: Run Unit Tests
+      - name: Run Unit & Integration Tests
         run: ./gradlew testDebugUnitTest --stacktrace
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
+
+      - name: Package & Verify Source Archive
+        run: |
+          mkdir -p /tmp/pkg/USBAppTransfer
+          rsync -a --exclude='.git' --exclude='.gradle' --exclude='build' --exclude='app/build' --exclude='local.properties' --exclude='USBAppTransfer-Source.zip' ./ /tmp/pkg/USBAppTransfer/
+          (cd /tmp/pkg && zip -rq "${GITHUB_WORKSPACE}/USBAppTransfer-Source.zip" USBAppTransfer)
+          unzip -t "${GITHUB_WORKSPACE}/USBAppTransfer-Source.zip"
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: USBAppTransfer-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload Verified Source ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: USBAppTransfer-Source
+          path: USBAppTransfer-Source.zip
           if-no-files-found: error
