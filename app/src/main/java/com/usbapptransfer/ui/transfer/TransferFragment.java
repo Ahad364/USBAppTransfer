@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.usbapptransfer.R;
 import com.usbapptransfer.core.device.DeviceCapabilitySummary;
+import com.usbapptransfer.core.diagnostics.ErrorReportLogger;
 import com.usbapptransfer.core.engine.TempFileStorageManager;
 import com.usbapptransfer.core.engine.TransferEngineListener;
 import com.usbapptransfer.core.engine.TransferItemDescriptor;
@@ -74,6 +75,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
     private UsbManager usbManager;
     private TempFileStorageManager storageManager;
     private TransferHistoryStore historyStore;
+    private ErrorReportLogger errorLogger;
     private TransferQueueAdapter queueAdapter;
     private File receivedDir;
 
@@ -87,6 +89,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
     private final AtomicBoolean pendingApprovalAnswer = new AtomicBoolean(false);
     private String lastSessionShaHex = "";
     private String lastPeerLabel = "USB Peer";
+    private boolean lastWasSender = false;
 
     private final ActivityResultLauncher<String[]> filePickerLauncher =
             registerForActivityResult(new ActivityResultContracts.OpenMultipleDocuments(), uris -> {
@@ -114,6 +117,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
         storageManager = new TempFileStorageManager(stagingDir, receivedDir);
         storageManager.ensureDirectories();
         historyStore = new TransferHistoryStore(new File(requireContext().getFilesDir(), "transfer_history.dat"));
+        errorLogger = new ErrorReportLogger(new File(requireContext().getFilesDir(), "error_reports.dat"));
 
         binding.tvReceivedDirPath.setText(receivedDir.getAbsolutePath());
 
@@ -134,6 +138,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
         binding.btnStartSend.setOnClickListener(v -> startSenderSession());
         binding.btnStartReceive.setOnClickListener(v -> startReceiverSession());
         binding.btnCancelTransfer.setOnClickListener(v -> cancelActiveTransfer());
+        binding.btnRetryTransfer.setOnClickListener(v -> retryLastBatch());
         binding.btnAcceptOffer.setOnClickListener(v -> resolveIncomingOffer(true));
         binding.btnRejectOffer.setOnClickListener(v -> resolveIncomingOffer(false));
         binding.btnViewHistory.setOnClickListener(v -> startActivity(new Intent(requireContext(), TransferHistoryActivity.class)));
@@ -151,7 +156,10 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
 
     @Override
     public void onUsbTopologyChanged(@NonNull String eventDescription) {
-        if (eventDescription.startsWith("Detached")) cancelActiveTransfer();
+        if (eventDescription.startsWith("Detached")) {
+            errorLogger.log("USB", "USB peer detached", eventDescription);
+            cancelActiveTransfer();
+        }
         refreshUsbLinkStatus();
     }
 
@@ -242,6 +250,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
         binding.tvTransferStatus.setText("Sending AOA handshake (bRequest 51/52/53)…");
         transferExecutor.execute(() -> {
             AoaHostHandshake.HandshakeOutcome outcome = AoaHostHandshake.switchPeerToAoa(usbManager, target);
+            if (!outcome.success) errorLogger.log("USB", "AOA handshake failed", outcome.message);
             mainHandler.post(() -> {
                 if (binding != null) { binding.tvTransferStatus.setText(outcome.message); refreshUsbLinkStatus(); }
             });
@@ -260,9 +269,18 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
         throw new IOException("No permitted AOA Host Bulk device or USB Accessory connected.");
     }
 
+    private void retryLastBatch() {
+        if (lastWasSender && queueManager.size() > 0) {
+            startSenderSession();
+        } else {
+            startReceiverSession();
+        }
+    }
+
     private void startSenderSession() {
         List<TransferQueueItem> queueSnapshot = queueManager.getItemsSnapshot();
         if (queueSnapshot.isEmpty()) return;
+        lastWasSender = true;
         List<TransferItemDescriptor> descriptors = queueManager.toDescriptors();
         StringBuilder namesCsv = new StringBuilder();
         for (int i = 0; i < queueSnapshot.size(); i++) {
@@ -271,6 +289,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
         }
         lastSessionShaHex = "";
         binding.cardTransferComplete.setVisibility(View.GONE);
+        binding.btnRetryTransfer.setVisibility(View.GONE);
         setSessionRunningUi(true);
         transferExecutor.execute(() -> {
             final TransferProgress[] lastProgress = new TransferProgress[1];
@@ -283,13 +302,15 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
                 });
                 TransferProgress fin = lastProgress[0];
                 if (fin != null) {
+                    if (fin.getState() == TransferState.FAILED) {
+                        errorLogger.log("TRANSFER", "Sender failed", fin.getMessage());
+                    }
                     historyStore.addEntry(new TransferHistoryEntry(UUID.randomUUID().toString(), System.currentTimeMillis(), TransferHistoryEntry.DIR_SENT, lastPeerLabel, descriptors.size(), fin.getBatchTotalBytes(), fin.getState().name(), fin.getMessage(), namesCsv.toString(), lastSessionShaHex));
                 }
             } catch (IOException e) {
+                errorLogger.log("TRANSFER", "Sender transport error", e.getMessage());
                 historyStore.addEntry(new TransferHistoryEntry(UUID.randomUUID().toString(), System.currentTimeMillis(), TransferHistoryEntry.DIR_SENT, lastPeerLabel, descriptors.size(), queueManager.getTotalBytes(), TransferState.FAILED.name(), e.getMessage(), namesCsv.toString(), ""));
-                mainHandler.post(() -> {
-                    if (binding != null) { binding.tvTransferStatus.setText("Error: " + e.getMessage()); setSessionRunningUi(false); }
-                });
+                mainHandler.post(() -> showErrorCompleteState(e.getMessage()));
             } finally {
                 activeSenderEngine = null;
             }
@@ -297,8 +318,10 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
     }
 
     private void startReceiverSession() {
+        lastWasSender = false;
         lastSessionShaHex = "";
         binding.cardTransferComplete.setVisibility(View.GONE);
+        binding.btnRetryTransfer.setVisibility(View.GONE);
         setSessionRunningUi(true);
         transferExecutor.execute(() -> {
             final TransferProgress[] lastProgress = new TransferProgress[1];
@@ -331,16 +354,28 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
                 });
                 TransferProgress fin = lastProgress[0];
                 if (fin != null) {
+                    if (fin.getState() == TransferState.FAILED) {
+                        errorLogger.log("TRANSFER", "Receiver failed", fin.getMessage());
+                    }
                     historyStore.addEntry(new TransferHistoryEntry(UUID.randomUUID().toString(), System.currentTimeMillis(), TransferHistoryEntry.DIR_RECEIVED, offerPeer[0], offerCount[0], fin.getBatchTotalBytes(), fin.getState().name(), fin.getMessage(), receivedNames.toString(), lastSessionShaHex));
                 }
             } catch (IOException e) {
-                mainHandler.post(() -> {
-                    if (binding != null) { binding.tvTransferStatus.setText("Error: " + e.getMessage()); setSessionRunningUi(false); }
-                });
+                errorLogger.log("TRANSFER", "Receiver transport error", e.getMessage());
+                mainHandler.post(() -> showErrorCompleteState(e.getMessage()));
             } finally {
                 activeReceiverEngine = null;
             }
         });
+    }
+
+    private void showErrorCompleteState(String errMsg) {
+        if (binding == null || !isAdded()) return;
+        binding.tvTransferStatus.setText("Error: " + errMsg);
+        binding.tvTransferStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.status_amber));
+        binding.cardTransferComplete.setVisibility(View.VISIBLE);
+        binding.tvCompleteSummary.setText("FAILED: " + errMsg);
+        binding.btnRetryTransfer.setVisibility(View.VISIBLE);
+        setSessionRunningUi(false);
     }
 
     private void showIncomingOfferCard(String peerLabel, TransferMetadataCodec.BatchOfferMessage offer) {
@@ -381,6 +416,7 @@ public class TransferFragment extends Fragment implements UsbConnectionManager.U
             binding.tvTransferStatus.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
             binding.cardTransferComplete.setVisibility(View.VISIBLE);
             binding.tvCompleteSummary.setText(p.getState().name() + ": " + p.getMessage());
+            binding.btnRetryTransfer.setVisibility(st == TransferState.COMPLETED ? View.GONE : View.VISIBLE);
         } else {
             binding.tvTransferStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
         }

@@ -109,14 +109,37 @@ public final class SplitApkGrouper {
             CharSequence labelSeq = info.applicationInfo.loadLabel(pm);
             String title = labelSeq != null ? labelSeq.toString().trim() : info.packageName;
             if (title.isEmpty()) title = info.packageName;
-            long vCode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? info.getLongVersionCode() : info.versionCode;
-            String vLabel = (info.versionName != null ? info.versionName : "1.0") + " (" + vCode + ")";
+            long incomingVCode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? info.getLongVersionCode() : info.versionCode;
+            String vLabel = (info.versionName != null ? info.versionName : "1.0") + " (" + incomingVCode + ")";
             int minSdk = info.applicationInfo.minSdkVersion;
-            boolean compat = Build.VERSION.SDK_INT >= minSdk;
-            String msg = compat
-                    ? String.format(Locale.US, "Compatible (Device API %d >= minSdk %d)", Build.VERSION.SDK_INT, minSdk)
-                    : String.format(Locale.US, "Incompatible: Requires Android API %d (Device is API %d)", minSdk, Build.VERSION.SDK_INT);
-            enriched.add(new ApkPackageGroup(g.getGroupKey(), title, info.packageName, vLabel, minSdk, true, compat, msg, g.getApkFiles(), g.getTotalBytes()));
+
+            Long installedVCode = null;
+            try {
+                PackageInfo existing = pm.getPackageInfo(info.packageName, 0);
+                installedVCode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? existing.getLongVersionCode() : existing.versionCode;
+            } catch (PackageManager.NameNotFoundException ignored) {
+            }
+
+            AppCompatibilityChecker.CheckOutcome check = AppCompatibilityChecker.evaluate(
+                    Build.VERSION.SDK_INT,
+                    Build.SUPPORTED_ABIS,
+                    minSdk,
+                    true,
+                    g.getApkFiles(),
+                    incomingVCode,
+                    installedVCode);
+
+            enriched.add(new ApkPackageGroup(
+                    g.getGroupKey(),
+                    title,
+                    info.packageName,
+                    vLabel,
+                    minSdk,
+                    true,
+                    check.installable,
+                    check.summary,
+                    g.getApkFiles(),
+                    g.getTotalBytes()));
         }
         return enriched;
     }

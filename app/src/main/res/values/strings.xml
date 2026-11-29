@@ -55,7 +55,7 @@
     <string name="offline_check_failed">Unexpected network permission detected</string>
 
     <string name="section_roadmap">Development Phase Status</string>
-    <string name="roadmap_summary">Phase 5 (Installed Apps, Split APK Extraction &amp; PackageInstaller) active.\nUpcoming: Phase 6 (Advanced Reliability &amp; Diagnostics).</string>
+    <string name="roadmap_summary">Phase 6 (Retry, Compatibility Checker, Advanced Diagnostics &amp; History Filters) active.\nUpcoming: Phase 7 (Theme Polish, Bengali/English, Onboarding &amp; About).</string>
 
     <string name="usb_screen_title">USB Hardware Capability</string>
     <string name="usb_screen_subtitle">Authentic Android USB Manager &amp; system feature inspection</string>
@@ -68,7 +68,7 @@
     <string name="usb_limitation_body">Direct Android-to-Android USB-C communication depends on one device acting as USB Host and the peer supporting a compatible USB Peripheral/Accessory interface.</string>
 
     <string name="diag_title">USB Diagnostics</string>
-    <string name="diag_subtitle">Live USB Host/Accessory inspection, endpoints, and communication feasibility</string>
+    <string name="diag_subtitle">Live USB Host/Accessory inspection, endpoints, device specs &amp; error log</string>
     <string name="diag_section_role">USB Role &amp; Subsystem Status</string>
     <string name="diag_section_events">Live Connection Events</string>
     <string name="diag_events_waiting">Listening for USB attach, detach, and permission events…</string>
@@ -85,6 +85,11 @@
     <string name="diag_section_feasibility">Communication Feasibility Result</string>
     <string name="diag_feasibility_idle">Run "Test Feasibility" on a permitted USB device or accessory to probe real communication support.</string>
     <string name="diag_feasibility_running">Running non-destructive USB feasibility probe…</string>
+    <string name="diag_section_device_specs">Device, ABI &amp; Storage Diagnostics</string>
+    <string name="diag_section_errors">Offline Error Report Log</string>
+    <string name="diag_no_errors">No transfer, USB, or installer errors recorded.</string>
+    <string name="diag_btn_copy_report">Copy Full Diagnostic Report</string>
+    <string name="diag_btn_clear_errors">Clear Log</string>
     <string name="diag_section_troubleshooting">Troubleshooting &amp; Hardware Limits</string>
     <string name="diag_troubleshooting_body">1. Two Android phones connected via USB-C negotiate Host vs Peripheral at the hardware/CC layer. Public Android APIs cannot force hardware USB-C port roles.\n2. Only the USB Host phone sees the peer in UsbManager.getDeviceList().\n3. Both phones must use a proper USB-C data cable.\n4. Unlock the peer phone and accept USB permission prompts.\n5. Use an OTG adapter + USB-A-to-C cable if symmetric USB-C negotiation picks the wrong Host.</string>
 
@@ -110,7 +115,7 @@
     <string name="files_duplicate_badge">Duplicate</string>
 
     <string name="transfer_title">Wired Transfer Engine</string>
-    <string name="transfer_subtitle">Bulk queue, AOA / USB Bulk streaming, SHA-256 verification &amp; history</string>
+    <string name="transfer_subtitle">Bulk queue, AOA / USB Bulk streaming, SHA-256 verification &amp; retry</string>
     <string name="transfer_section_link">Wired USB Link Status</string>
     <string name="transfer_section_queue">Bulk Transfer Queue</string>
     <string name="transfer_btn_scan_link">Check USB Link</string>
@@ -121,24 +126,29 @@
     <string name="transfer_btn_start_send">Start Bulk Send</string>
     <string name="transfer_btn_start_receive">Listen as Receiver</string>
     <string name="transfer_btn_cancel">Cancel Transfer</string>
+    <string name="transfer_btn_retry">Retry Batch</string>
     <string name="transfer_btn_accept_offer">Accept Transfer</string>
     <string name="transfer_btn_reject_offer">Reject</string>
     <string name="transfer_no_files_selected">Queue is empty. Add items from File Browser, Installed Apps, or SAF Picker.</string>
     <string name="transfer_incoming_title">Incoming Wired Transfer Request</string>
     <string name="transfer_progress_idle">Idle — Connect two phones via USB-C data cable and check USB Link.</string>
     <string name="transfer_saved_dir_label">Received Files Directory</string>
-    <string name="transfer_complete_title">Transfer Session Finished</string>
+    <string name="transfer_complete_title">Transfer Session Summary</string>
 
     <string name="history_title">Transfer History</string>
-    <string name="history_subtitle">Offline record of wired USB transfer sessions</string>
+    <string name="history_subtitle">Searchable wired USB transfer records</string>
+    <string name="history_search_hint">Search filename, peer, or SHA-256…</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_sent">Sent</string>
+    <string name="history_filter_received">Received</string>
+    <string name="history_filter_failed">Failed/Cancelled</string>
     <string name="history_btn_clear">Clear</string>
-    <string name="history_empty">No transfer sessions recorded yet.</string>
+    <string name="history_empty">No matching transfer sessions recorded.</string>
     <string name="received_title">Received Files</string>
     <string name="received_subtitle">Verified files saved from wired USB transfers</string>
     <string name="received_empty">No received files yet.</string>
     <string name="btn_back">Back</string>
 
-    <!-- Phase 5 Installed Apps & APK Installation -->
     <string name="apps_title">Installed Apps</string>
     <string name="apps_subtitle">Extract &amp; send accessible base + split APKs (never private app data)</string>
     <string name="apps_search_hint">Search app name or package…</string>

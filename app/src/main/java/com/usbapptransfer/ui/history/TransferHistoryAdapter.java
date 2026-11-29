@@ -21,7 +21,16 @@ import java.util.Locale;
 
 public class TransferHistoryAdapter extends RecyclerView.Adapter<TransferHistoryAdapter.HistoryVH> {
 
+    public interface ItemClickListener {
+        void onHistoryClicked(TransferHistoryEntry entry);
+    }
+
     private final List<TransferHistoryEntry> items = new ArrayList<>();
+    private final ItemClickListener clickListener;
+
+    public TransferHistoryAdapter(@NonNull ItemClickListener clickListener) {
+        this.clickListener = clickListener;
+    }
 
     public void submitList(List<TransferHistoryEntry> entries) {
         items.clear();
@@ -37,7 +46,7 @@ public class TransferHistoryAdapter extends RecyclerView.Adapter<TransferHistory
 
     @Override
     public void onBindViewHolder(@NonNull HistoryVH holder, int position) {
-        holder.bind(items.get(position));
+        holder.bind(items.get(position), clickListener);
     }
 
     @Override public int getItemCount() { return items.size(); }
@@ -46,7 +55,7 @@ public class TransferHistoryAdapter extends RecyclerView.Adapter<TransferHistory
         private final ItemHistoryEntryBinding binding;
         HistoryVH(ItemHistoryEntryBinding binding) { super(binding.getRoot()); this.binding = binding; }
 
-        void bind(TransferHistoryEntry e) {
+        void bind(TransferHistoryEntry e, ItemClickListener listener) {
             binding.tvHistoryDirection.setText(e.getDirection());
             binding.tvHistoryStatus.setText(e.getStatus());
             int statusColor = "COMPLETED".equals(e.getStatus()) ? R.color.status_emerald : R.color.status_amber;
@@ -61,6 +70,7 @@ public class TransferHistoryAdapter extends RecyclerView.Adapter<TransferHistory
                 binding.tvHistorySha.setVisibility(View.VISIBLE);
                 binding.tvHistorySha.setText("SHA-256: " + e.getSha256Hex());
             }
+            binding.getRoot().setOnClickListener(v -> listener.onHistoryClicked(e));
         }
     }
 }

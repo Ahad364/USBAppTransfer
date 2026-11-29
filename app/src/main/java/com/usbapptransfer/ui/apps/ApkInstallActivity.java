@@ -27,6 +27,7 @@ import com.usbapptransfer.R;
 import com.usbapptransfer.core.apps.ApkInstallerHelper;
 import com.usbapptransfer.core.apps.ApkPackageGroup;
 import com.usbapptransfer.core.apps.SplitApkGrouper;
+import com.usbapptransfer.core.diagnostics.ErrorReportLogger;
 import com.usbapptransfer.databinding.ActivityApkInstallBinding;
 
 import java.io.File;
@@ -40,6 +41,7 @@ public class ApkInstallActivity extends AppCompatActivity {
     private ActivityApkInstallBinding binding;
     private ApkInstallAdapter adapter;
     private File receivedDir;
+    private ErrorReportLogger errorLogger;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean receiverRegistered = false;
@@ -61,7 +63,9 @@ public class ApkInstallActivity extends AppCompatActivity {
             }
 
             boolean ok = status == PackageInstaller.STATUS_SUCCESS;
-            showInstallResult(ok ? "Installation Succeeded" : "Installation Result", ApkInstallerHelper.describeStatus(status, msg), ok);
+            String detail = ApkInstallerHelper.describeStatus(status, msg);
+            if (!ok) errorLogger.log("INSTALL", "PackageInstaller failed", detail);
+            showInstallResult(ok ? "Installation Succeeded" : "Installation Result", detail, ok);
         }
     };
 
@@ -81,6 +85,7 @@ public class ApkInstallActivity extends AppCompatActivity {
         File base = getExternalFilesDir(null);
         if (base == null) base = getFilesDir();
         receivedDir = new File(base, "Received");
+        errorLogger = new ErrorReportLogger(new File(getFilesDir(), "error_reports.dat"));
 
         adapter = new ApkInstallAdapter(this::startInstallSession);
         binding.recyclerApkGroups.setLayoutManager(new LinearLayoutManager(this));
@@ -148,6 +153,7 @@ public class ApkInstallActivity extends AppCompatActivity {
             try {
                 ApkInstallerHelper.installApkGroup(getApplicationContext(), group);
             } catch (IOException | RuntimeException e) {
+                errorLogger.log("INSTALL", "Session exception", e.getMessage());
                 mainHandler.post(() -> showInstallResult("Session Failed", e.getMessage(), false));
             }
         });
