@@ -3,26 +3,32 @@
     <string name="app_name">USB App Transfer</string>
     <string name="app_tagline">Wired Android-to-Android USB-C Transfer</string>
     <string name="offline_badge_text">100% Wired • Zero Wireless</string>
+
     <string name="nav_home">Dashboard</string>
     <string name="nav_usb">USB Check</string>
+    <string name="nav_usb_diagnostics">Diagnostics</string>
     <string name="nav_settings">Settings</string>
+
     <string name="dashboard_header_subtitle">Direct USB-C Data Pipeline</string>
     <string name="hero_title">Wired Transfer Foundation</string>
     <string name="hero_subtitle">Strictly offline. No Wi-Fi, Bluetooth, Hotspot, or Cloud fallback.</string>
     <string name="btn_toggle_theme">Switch Theme</string>
     <string name="btn_refresh">Refresh Check</string>
-    <string name="btn_inspect_usb">Open USB Check</string>
+    <string name="btn_inspect_usb">Open USB Diagnostics</string>
+
     <string name="section_select_role">Select Device Role</string>
     <string name="sender_title">Sender Mode</string>
     <string name="sender_subtitle">Select installed apps &amp; files to send over USB-C</string>
     <string name="receiver_title">Receiver Mode</string>
     <string name="receiver_subtitle">Accept incoming wired transfers &amp; verify SHA-256</string>
+
     <string name="role_none_selected_title">No Active Role Selected</string>
     <string name="role_none_selected_detail">Tap Sender Mode or Receiver Mode above. Full transfer engine and pickers arrive in Phases 3–5.</string>
-    <string name="role_sender_selected_title">Sender Mode Active (Phase 1 Ready)</string>
-    <string name="role_sender_selected_detail">Device configured as Sender preference. USB handshake &amp; app/file selectors unlock in Phases 2–5.</string>
-    <string name="role_receiver_selected_title">Receiver Mode Active (Phase 1 Ready)</string>
-    <string name="role_receiver_selected_detail">Device configured as Receiver preference. Incoming USB listener &amp; PackageInstaller unlock in Phases 2–5.</string>
+    <string name="role_sender_selected_title">Sender Mode Active (Phase 2 Diagnostics Ready)</string>
+    <string name="role_sender_selected_detail">Device configured as Sender preference. Use USB Diagnostics to inspect peer connection &amp; run feasibility tests.</string>
+    <string name="role_receiver_selected_title">Receiver Mode Active (Phase 2 Diagnostics Ready)</string>
+    <string name="role_receiver_selected_detail">Device configured as Receiver preference. Incoming USB listener &amp; PackageInstaller unlock in Phases 3–5.</string>
+
     <string name="section_hardware_readiness">Live Device Readiness</string>
     <string name="label_device_model">Device</string>
     <string name="label_android_version">System</string>
@@ -30,6 +36,7 @@
     <string name="label_usb_attached">Attached USB</string>
     <string name="label_storage">Internal Storage</string>
     <string name="label_offline_audit">Network Audit</string>
+
     <string name="status_supported">Supported</string>
     <string name="status_not_reported">Not Reported</string>
     <string name="status_available">Available</string>
@@ -38,8 +45,10 @@
     <string name="storage_summary_format">%1$s free / %2$s</string>
     <string name="offline_verified_label">Zero network/wireless permissions</string>
     <string name="offline_check_failed">Unexpected network permission detected</string>
+
     <string name="section_roadmap">Development Phase Status</string>
-    <string name="roadmap_summary">Phase 1 (Foundation &amp; Dashboard) active.\nUpcoming: Phase 2 (USB Diagnostics), Phase 3 (USB Transfer Engine), Phase 4 (File Browser), Phase 5 (Installed Apps &amp; Split APKs).</string>
+    <string name="roadmap_summary">Phase 2 (USB Connection &amp; Diagnostics) active.\nUpcoming: Phase 3 (USB Transfer Engine), Phase 4 (File Browser), Phase 5 (Installed Apps &amp; Split APKs).</string>
+
     <string name="usb_screen_title">USB Hardware Capability</string>
     <string name="usb_screen_subtitle">Authentic Android USB Manager &amp; system feature inspection</string>
     <string name="label_usb_manager">UsbManager Service</string>
@@ -49,6 +58,28 @@
     <string name="btn_run_usb_check">Run Hardware Check</string>
     <string name="usb_limitation_title">Important USB-C Hardware Note</string>
     <string name="usb_limitation_body">Direct Android-to-Android USB-C communication depends on one device acting as USB Host and the peer supporting a compatible USB Peripheral/Accessory interface. Deep endpoint probing and feasibility tests are implemented in Phase 2.</string>
+
+    <string name="diag_title">USB Diagnostics</string>
+    <string name="diag_subtitle">Live USB Host/Accessory inspection, endpoints, and communication feasibility</string>
+    <string name="diag_section_role">USB Role &amp; Subsystem Status</string>
+    <string name="diag_section_events">Live Connection Events</string>
+    <string name="diag_events_waiting">Listening for USB attach, detach, and permission events…</string>
+    <string name="diag_section_host_devices">Enumerated USB Host Devices</string>
+    <string name="diag_section_accessories">Enumerated USB Accessories (AOA)</string>
+    <string name="diag_no_host_devices">No USB devices enumerated in Host mode.\nIf two phones are connected via USB-C, check which phone is acting as Host in System USB Settings, or use a USB-C OTG adapter on the Host phone.</string>
+    <string name="diag_no_accessories">No USB Accessory (AOA) host detected on this device.</string>
+    <string name="diag_btn_refresh">Scan USB Bus</string>
+    <string name="diag_btn_request_permission">Request Permission</string>
+    <string name="diag_btn_test_feasibility">Test Feasibility</string>
+    <string name="diag_btn_test_accessory">Test Accessory FD</string>
+    <string name="diag_permission_granted">Permission Granted</string>
+    <string name="diag_permission_needed">Permission Required</string>
+    <string name="diag_section_feasibility">Communication Feasibility Result</string>
+    <string name="diag_feasibility_idle">Run "Test Feasibility" on a permitted USB device or accessory to probe real communication support.</string>
+    <string name="diag_feasibility_running">Running non-destructive USB feasibility probe…</string>
+    <string name="diag_section_troubleshooting">Troubleshooting &amp; Hardware Limits</string>
+    <string name="diag_troubleshooting_body">1. Two Android phones connected via USB-C negotiate Host vs Peripheral at the hardware/CC layer. Public Android APIs cannot force hardware USB-C port roles.\n2. Only the USB Host phone sees the peer in UsbManager.getDeviceList().\n3. Both phones must use a proper USB-C data cable (charge-only cables have no D+/D- or SuperSpeed data lines).\n4. Unlock the peer phone and ensure USB data transfer / accessory negotiation is not blocked by OEM security settings.\n5. If symmetric USB-C negotiation keeps picking the wrong Host, use an OTG adapter + USB-A-to-C cable on the intended Host phone.</string>
+
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Theme appearance and offline manifest verification</string>
     <string name="label_appearance">App Theme</string>

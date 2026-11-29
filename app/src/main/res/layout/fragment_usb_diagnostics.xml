@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.USBApp.Headline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/diag_title" />
+
+                <TextView
+                    style="@style/TextAppearance.USBApp.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/diag_subtitle" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRefreshDiagnostics"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/diag_btn_refresh"
+                app:icon="@drawable/ic_refresh" />
+        </LinearLayout>
+
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/diag_section_role" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
+                <TextView android:id="@+id/tvRoleSummaryTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvRoleSummaryDetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_usb_host" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvHostFeatureStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/deep_blue_500" android:textSize="13sp" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/label_usb_accessory" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvAccessoryFeatureStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/accent_purple_light" android:textSize="13sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/diag_section_feasibility" />
+
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cardFeasibilityResult" style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
+                <TextView android:id="@+id/tvFeasibilityStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/diag_feasibility_idle" android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvFeasibilityDetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/text_secondary" android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/diag_section_host_devices" />
+
+        <com.google.android.material.card.MaterialCardView android:id="@+id/tvDevicesEmptyState" style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/spacing_md" android:text="@string/diag_no_host_devices" android:textColor="@color/text_secondary" android:textSize="13sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerUsbDevices" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:visibility="gone" />
+
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/diag_section_accessories" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/spacing_md">
+                <TextView android:id="@+id/tvAccessoriesList" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/diag_no_accessories" android:textColor="@color/text_secondary" android:textSize="13sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnTestAccessory" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:text="@string/diag_btn_test_accessory" android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/diag_section_events" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm">
+            <TextView android:id="@+id/tvConnectionEventLog" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:padding="@dimen/spacing_md" android:text="@string/diag_events_waiting" android:textColor="@color/text_secondary" android:textSize="12sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView style="@style/TextAppearance.USBApp.SectionTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_lg" android:text="@string/diag_section_troubleshooting" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.USBApp.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:layout_marginBottom="@dimen/spacing_md">
+            <TextView android:id="@+id/tvTroubleshootingBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/spacing_md" android:text="@string/diag_troubleshooting_body" android:textColor="@color/text_secondary" android:textSize="13sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
